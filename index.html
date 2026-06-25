@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>地図記号クイズ｜社会のたんけん</title>
+<style>
+  :root{
+    --paper:#FBFAF4; --grid:#E7ECF2; --grid2:#D7E0EA;
+    --ink:#1F2A33; --ink-soft:#5A6670;
+    --green:#2E8B6F; --green-bg:#E6F2ED; --green-line:#9CCBBA;
+    --ochre:#D9892C; --ochre-bg:#FBEFDC; --ochre-line:#EBC489;
+    --red:#C5483D; --red-bg:#F8E8E5; --red-line:#E2A79F;
+    --blue:#3E7CB1;
+    --card:#FFFFFF; --line:#E5E2D6;
+    --r:18px; --r-lg:24px;
+    --shadow:0 1px 0 rgba(31,42,51,.05), 0 14px 34px -16px rgba(31,42,51,.30);
+    --shadow-sm:0 1px 0 rgba(31,42,51,.05), 0 6px 16px -10px rgba(31,42,51,.30);
+    --disp:"Hiragino Maru Gothic ProN","Yu Gothic UI","Yu Gothic Medium",YuGothic,"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    --body:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid2) 1px, transparent 1px);
+    background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    min-height:100dvh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 56px;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block;animation:fade .32s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* ---------- header ---------- */
+  .masthead{text-align:center;margin:6px 0 26px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;color:var(--ochre);
+    font-weight:700;display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:22px;height:1px;background:var(--ochre-line);}
+  .title{
+    font-family:var(--disp);font-weight:800;font-size:clamp(30px,7vw,44px);
+    margin:8px 0 4px;letter-spacing:.02em;
+  }
+  .title .pin{color:var(--green);}
+  .lead{color:var(--ink-soft);font-size:15px;margin:0;}
+
+  /* ---------- section label ---------- */
+  .seclabel{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--disp);font-weight:800;font-size:17px;margin:0 0 12px;
+  }
+  .seclabel .no{
+    width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;
+  }
+
+  /* ---------- level cards ---------- */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px;}
+  .lv{
+    position:relative;text-align:left;cursor:pointer;background:var(--card);
+    border:2px solid var(--line);border-radius:var(--r);padding:14px 14px 16px;
+    box-shadow:var(--shadow-sm);transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    font-family:inherit;color:inherit;
+  }
+  .lv:hover{transform:translateY(-2px);}
+  .lv:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .lv .badge{
+    font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--ink-soft);
+    display:inline-block;padding:3px 9px;border-radius:999px;background:#F1F0E8;
+  }
+  .lv h3{font-family:var(--disp);font-weight:800;font-size:20px;margin:9px 0 2px;}
+  .lv .grade{font-size:12.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .lv .mini{
+    height:54px;display:flex;align-items:center;justify-content:center;
+    background:#FAFCFE;border:1px dashed var(--grid2);border-radius:12px;
+  }
+  .lv .mini .sym{width:40px;height:40px;}
+  .lv .count{font-size:12px;color:var(--ink-soft);margin:10px 0 0;text-align:right;}
+  .lv .tick{
+    position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;
+    background:var(--green);color:#fff;display:none;place-items:center;font-size:14px;
+  }
+  .lv[data-on="1"]{border-color:var(--green);box-shadow:0 0 0 4px var(--green-bg), var(--shadow-sm);}
+  .lv[data-on="1"] .tick{display:grid;}
+  .lv[data-on="1"] .badge{background:var(--green-bg);color:var(--green);}
+
+  /* ---------- mode toggle ---------- */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px;}
+  .mode{
+    cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:var(--r);
+    padding:16px 16px;display:flex;gap:13px;align-items:center;box-shadow:var(--shadow-sm);
+    font-family:inherit;color:inherit;text-align:left;transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .mode:hover{transform:translateY(-2px);}
+  .mode:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .mode .ic{width:46px;height:46px;border-radius:12px;background:#F4F8FB;border:1px solid var(--grid2);display:grid;place-items:center;flex:none;color:var(--blue);}
+  .mode .ic svg{width:26px;height:26px;}
+  .mode b{font-family:var(--disp);font-size:15.5px;display:block;}
+  .mode span{font-size:12px;color:var(--ink-soft);}
+  .mode[data-on="1"]{border-color:var(--ochre);box-shadow:0 0 0 4px var(--ochre-bg), var(--shadow-sm);}
+  .mode[data-on="1"] .ic{background:var(--ochre-bg);border-color:var(--ochre-line);color:var(--ochre);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:var(--disp);font-weight:800;font-size:18px;cursor:pointer;border:none;
+    border-radius:var(--r);padding:17px 26px;color:#fff;background:var(--ink);
+    box-shadow:var(--shadow);transition:transform .12s ease, filter .12s ease;width:100%;
+  }
+  .btn:hover{filter:brightness(1.06);}
+  .btn:active{transform:translateY(2px);}
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+  .btn.go{background:var(--green);}
+  .btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none;border:2px solid var(--line);font-size:15px;padding:13px 20px;width:auto;}
+  .btn.ghost:hover{filter:none;border-color:var(--ink-soft);}
+
+  /* ---------- quiz top ---------- */
+  .qtop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px;}
+  .backlink{
+    background:none;border:none;font-family:var(--body);font-size:14px;color:var(--ink-soft);
+    cursor:pointer;padding:6px 2px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .backlink:hover{color:var(--ink);}
+  .backlink:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px;}
+  .counter{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--ink-soft);}
+  .counter b{color:var(--ink);font-size:19px;}
+  .progress{height:8px;border-radius:999px;background:#EBEFE9;overflow:hidden;margin-bottom:22px;}
+  .progress span{display:block;height:100%;background:var(--green);border-radius:999px;width:0;transition:width .4s cubic-bezier(.4,0,.2,1);}
+
+  /* ---------- prompt ---------- */
+  .ask{font-family:var(--disp);font-weight:800;font-size:clamp(18px,4.6vw,23px);text-align:center;margin:0 0 16px;}
+  .ask em{font-style:normal;color:var(--green);}
+
+  .mapcard{
+    position:relative;background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow);margin:0 auto 24px;width:min(260px,76%);aspect-ratio:1/1;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .mapcard::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:20px 20px;opacity:.9;
+  }
+  .mapcard::after{
+    content:"地図記号";position:absolute;left:12px;top:9px;font-size:10px;letter-spacing:.18em;
+    color:var(--ink-soft);font-weight:700;
+  }
+  .mapcard .corner{position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 22px 22px 0;border-color:transparent var(--ochre-bg) transparent transparent;}
+  .mapcard .sym{position:relative;width:58%;height:58%;}
+
+  /* ---------- options ---------- */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .opt{
+    font-family:var(--disp);cursor:pointer;background:#fff;border:2px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow-sm);transition:transform .12s ease, border-color .12s ease;
+    color:var(--ink);padding:0;overflow:hidden;
+  }
+  .opt:hover{transform:translateY(-2px);}
+  .opt:active{transform:translateY(0);}
+  .opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .opt[disabled]{cursor:default;}
+  .opt[disabled]:hover{transform:none;}
+
+  .opt.name{font-size:21px;font-weight:800;padding:20px 10px;min-height:72px;display:flex;align-items:center;justify-content:center;}
+  .opt.figure{padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .opt.figure .symbox{
+    width:84px;height:84px;background:#FAFCFE;border:1px dashed var(--grid2);border-radius:12px;
+    display:grid;place-items:center;
+  }
+  .opt.figure .symbox .sym{width:62px;height:62px;}
+
+  .opt.correct{border-color:var(--green);background:var(--green-bg);}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg);}
+  .opt.correct, .opt.wrong{animation:none;}
+  .opt.pulse{animation:pulse .45s ease;}
+  @keyframes pulse{0%{transform:scale(1);}40%{transform:scale(1.05);}100%{transform:scale(1);}}
+  .opt.shake{animation:shake .4s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+
+  /* ---------- feedback ---------- */
+  .feedback{margin-top:22px;display:none;}
+  .feedback.show{display:block;animation:fade .25s ease both;}
+  .fbcard{border-radius:var(--r);padding:16px 18px;border:2px solid;}
+  .fbcard.ok{background:var(--green-bg);border-color:var(--green-line);}
+  .fbcard.ng{background:var(--red-bg);border-color:var(--red-line);}
+  .fbhead{font-family:var(--disp);font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .fbcard.ok .fbhead{color:var(--green);}
+  .fbcard.ng .fbhead{color:var(--red);}
+  .fbdesc{font-size:14px;color:var(--ink);margin:0;}
+  .fbdesc .ans{font-weight:800;}
+  .feedback .next{margin-top:14px;}
+
+  /* ---------- result ---------- */
+  .result{text-align:center;}
+  .scorewrap{background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:30px 22px;margin-bottom:22px;}
+  .scorewrap .cap{font-size:13px;letter-spacing:.2em;color:var(--ink-soft);font-weight:700;}
+  .scorewrap .num{font-family:var(--disp);font-weight:800;font-size:60px;line-height:1.05;margin:4px 0 0;}
+  .scorewrap .num span{font-size:26px;color:var(--ink-soft);}
+  .scorewrap .comment{font-family:var(--disp);font-weight:800;font-size:20px;margin:12px 0 0;color:var(--green);}
+  .scorewrap .ring{margin:14px auto 0;width:60px;height:6px;border-radius:999px;background:var(--ochre);opacity:.5;}
+
+  .reviewbox{text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:18px;margin-bottom:22px;}
+  .reviewbox h4{font-family:var(--disp);font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+  .reviewbox h4 .dot{width:9px;height:9px;border-radius:50%;background:var(--red);}
+  .rev{display:flex;align-items:center;gap:13px;padding:10px 0;border-top:1px solid var(--line);}
+  .rev:first-of-type{border-top:none;}
+  .rev .symbox{width:50px;height:50px;flex:none;background:#FAFCFE;border:1px dashed var(--grid2);border-radius:10px;display:grid;place-items:center;}
+  .rev .symbox .sym{width:36px;height:36px;}
+  .rev .txt b{font-family:var(--disp);font-size:16px;}
+  .rev .txt p{margin:1px 0 0;font-size:12.5px;color:var(--ink-soft);}
+  .allright{font-size:14px;color:var(--green);font-weight:700;margin:2px 0 0;}
+
+  .resbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  ruby rt{font-size:.5em;font-weight:600;color:inherit;opacity:.85;}
+
+  /* ---------- symbol drawing ---------- */
+  .sym{color:var(--ink);display:block;}
+  .sym path,.sym circle,.sym rect,.sym line,.sym polygon,.sym polyline{
+    fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .sym .fill{fill:currentColor;stroke:none;}
+  .sym text{fill:currentColor;stroke:none;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;}
+
+  .footnote{text-align:center;color:var(--ink-soft);font-size:11.5px;margin-top:30px;}
+
+  @media (max-width:560px){
+    .levels{grid-template-columns:1fr;}
+    .lv{display:flex;align-items:center;gap:14px;padding:13px;}
+    .lv .head{flex:1;}
+    .lv h3{margin:6px 0 2px;font-size:18px;}
+    .lv .mini{width:64px;height:64px;flex:none;}
+    .lv .count{display:none;}
+    .modes{grid-template-columns:1fr;}
+    .opt.name{font-size:19px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== HOME ===================== -->
+  <section id="home" class="screen active">
+    <header class="masthead">
+      <div class="eyebrow">社会のたんけん</div>
+      <h1 class="title">地図<span class="pin">記号</span>クイズ</h1>
+      <p class="lead">地図記号を見て、名前を当てよう。レベルとモードをえらんでスタート。</p>
+    </header>
+
+    <h2 class="seclabel"><span class="no">1</span>レベルをえらぶ</h2>
+    <div class="levels" id="levels"></div>
+
+    <h2 class="seclabel"><span class="no">2</span>モードをえらぶ</h2>
+    <div class="modes" id="modes">
+      <button class="mode" data-mode="sym2name" data-on="1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span><b>記号を見て答える</b><span>地図記号 → 名前をえらぶ</span></span>
+      </button>
+      <button class="mode" data-mode="name2sym">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span><b>名前を見て答える</b><span>名前 → 地図記号をえらぶ</span></span>
+      </button>
+    </div>
+
+    <button class="btn go" id="startBtn">スタート</button>
+    <p class="footnote">国土地理院の地図記号をもとに作成（電子地形図2万5千の記号）</p>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section id="quiz" class="screen">
+    <div class="qtop">
+      <button class="backlink" id="backBtn">‹ もどる</button>
+      <div class="counter"><b id="qnow">1</b> / <span id="qtotal">10</span></div>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+
+    <p class="ask" id="ask"></p>
+    <div id="stage"></div>
+    <div class="opts" id="opts"></div>
+
+    <div class="feedback" id="feedback">
+      <div class="fbcard" id="fbcard">
+        <div class="fbhead" id="fbhead"></div>
+        <p class="fbdesc" id="fbdesc"></p>
+      </div>
+      <button class="btn next" id="nextBtn">次へ ›</button>
+    </div>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section id="result" class="screen">
+    <div class="result">
+      <div class="scorewrap">
+        <div class="cap" id="resLevel">けっか</div>
+        <p class="num"><span id="resScore">0</span><span> / <span id="resTotal">0</span></span></p>
+        <p class="comment" id="resComment"></p>
+        <div class="ring"></div>
+      </div>
+      <div class="reviewbox" id="reviewbox"></div>
+      <div class="resbtns">
+        <button class="btn go" id="retryBtn">もう一度</button>
+        <button class="btn ghost" id="homeBtn" style="width:100%;">トップへ</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   地図記号データ（国土地理院の記号をもとにSVGで描き起こし）
+   lv: 1=初級(3年・必修) / 2=中級(4年) / 3=上級(発展)
+   cat: shisetsu / tochi / meijirushi / sokuryo （誤答づくり用）
+   confuse: まちがえやすい記号のid
+   ========================================================= */
+const SYMBOLS = [
+  /* ---------- Lv1 初級（3年・必修） ---------- */
+  {id:"school",lv:1,cat:"shisetsu",name:"学校",yomi:"がっこう",
+   svg:`<text x="50" y="52" font-size="64" text-anchor="middle" dominant-baseline="central">文</text>`,
+   desc:"「文」の字。文字を習う場所だから。", confuse:[]},
+  {id:"hospital",lv:1,cat:"shisetsu",name:"病院",yomi:"びょういん",
+   svg:`<polygon class="fill" points="38,22 62,22 62,38 78,38 78,62 62,62 62,78 38,78 38,62 22,62 22,38 38,38"/>`,
+   desc:"赤十字の「十字」の形がもとになっている。", confuse:[]},
+  {id:"post",lv:1,cat:"shisetsu",name:"郵便局",yomi:"ゆうびんきょく",
+   svg:`<circle cx="50" cy="50" r="35"/><path d="M30 41 H70 M30 51 H70 M50 51 V64"/>`,
+   desc:"郵便のマーク「〒」を丸で囲んだ形。", confuse:[]},
+  {id:"shrine",lv:1,cat:"meijirushi",name:"神社",yomi:"じんじゃ",
+   svg:`<path d="M35 73 V35 M65 73 V35 M19 33 H81 M30 45 H70"/>`,
+   desc:"入り口にある「鳥居（とりい）」の形から。", confuse:["temple"]},
+  {id:"temple",lv:1,cat:"meijirushi",name:"寺",yomi:"てら",
+   svg:`<path d="M50 25 V75 M25 50 H75 M50 25 H35 M75 50 V35 M50 75 H65 M25 50 V65"/>`,
+   desc:"昔から使われる「卍（まんじ）」の形から。", confuse:["shrine"]},
+  {id:"rice",lv:1,cat:"tochi",name:"田",yomi:"た",
+   svg:`<path d="M43 35 V67 M57 35 V67"/>`,
+   desc:"稲（いね）を刈り取ったあとのようすから。", confuse:["field"]},
+  {id:"field",lv:1,cat:"tochi",name:"畑",yomi:"はたけ",
+   svg:`<path d="M34 46 L42 61 L50 46 M54 46 L62 61 L70 46"/>`,
+   desc:"芽が出たときの「二葉（ふたば）」の形から。", confuse:["rice"]},
+  {id:"factory",lv:1,cat:"shisetsu",name:"工場",yomi:"こうじょう",
+   svg:`<circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="8"/><path d="M72 50 L81 50 M50 28 L50 19 M28 50 L19 50 M50 72 L50 81 M66 34 L72 28 M34 34 L28 28 M34 66 L28 72 M66 66 L72 72"/>`,
+   desc:"機械の「歯車（はぐるま）」の形から。", confuse:[]},
+  {id:"fire",lv:1,cat:"shisetsu",name:"消防署",yomi:"しょうぼうしょ",
+   svg:`<path d="M50 82 V54 M38 30 V48 M62 30 V48 M38 48 Q50 58 62 48"/>`,
+   desc:"昔の消火道具「さすまた」の形から。", confuse:[]},
+  {id:"koban",lv:1,cat:"shisetsu",name:"交番",yomi:"こうばん",
+   svg:`<path d="M33 33 L67 67 M67 33 L33 67"/>`,
+   desc:"警察官の「警棒（けいぼう）」を2本組み合わせた形。", confuse:[]},
+  {id:"library",lv:1,cat:"shisetsu",name:"図書館",yomi:"としょかん",
+   svg:`<path d="M50 40 C38 33 27 34 19 39 L19 65 C27 60 39 60 50 67 M50 40 C62 33 73 34 81 39 L81 65 C73 60 61 60 50 67 M50 40 V67"/>`,
+   desc:"「開いた本」の形がもとになっている。", confuse:[]},
+  {id:"cityhall",lv:1,cat:"shisetsu",name:"市役所",yomi:"しやくしょ",
+   svg:`<circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="17"/>`,
+   desc:"二重丸。○の役場（やくば）と区別する。", confuse:[]},
+
+  /* ---------- Lv2 中級（4年） ---------- */
+  {id:"townhall",lv:2,cat:"shisetsu",name:"町村役場",yomi:"ちょうそんやくば",
+   svg:`<circle cx="50" cy="50" r="30"/>`,
+   desc:"「○」の形。市役所（◎）と区別する。", confuse:["orchard","broadleaf"]},
+  {id:"police",lv:2,cat:"shisetsu",name:"警察署",yomi:"けいさつしょ",
+   svg:`<circle cx="50" cy="50" r="33"/><path d="M39 39 L61 61 M61 39 L39 61"/>`,
+   desc:"警棒の「×」を丸で囲んだ形。交番との違いに注意。", confuse:[]},
+  {id:"museum",lv:2,cat:"shisetsu",name:"博物館",yomi:"はくぶつかん",
+   svg:`<path d="M27 38 L50 27 L73 38 M20 41 H80 M22 71 H78 M31 44 V69 M44 44 V69 M56 44 V69 M69 44 V69"/>`,
+   desc:"国立博物館の建物（入り口）がモデル。", confuse:[]},
+  {id:"eldercare",lv:2,cat:"shisetsu",name:"老人ホーム",yomi:"ろうじんホーム",
+   svg:`<path d="M30 66 V44 L50 28 L70 44 V66 Z M52 60 V42 Q52 38 47 38"/>`,
+   desc:"家（ホーム）の中に「杖（つえ）」。", confuse:[]},
+  {id:"powerplant",lv:2,cat:"shisetsu",name:"発電所",yomi:"はつでんしょ",
+   svg:`<circle cx="50" cy="60" r="13"/><path d="M63 60 H69 M37 60 H31 M55 70 L59 75 M45 70 L41 75 M55 50 L59 45 M45 50 L41 45 M46 47 V24 M54 47 V24"/>`,
+   desc:"「歯車」と「電気を送る線」を合わせた形。", confuse:[]},
+  {id:"port",lv:2,cat:"shisetsu",name:"港",yomi:"みなと",
+   svg:`<circle cx="50" cy="23" r="5"/><path d="M50 28 V63 M38 38 H62 M30 55 Q33 70 50 70 Q67 70 70 55 M30 55 L25 49 M70 55 L75 49"/>`,
+   desc:"船の「碇（いかり）」の形から。", confuse:[]},
+  {id:"hotspring",lv:2,cat:"meijirushi",name:"温泉",yomi:"おんせん",
+   svg:`<path d="M28 64 Q50 76 72 64 M38 58 C33 52 43 48 38 42 C33 36 43 32 38 26 M50 60 C45 54 55 50 50 44 C45 38 55 34 50 28 M62 58 C57 52 67 48 62 42 C57 36 67 32 62 26"/>`,
+   desc:"「湯つぼ」と「湯けむり」の形から。", confuse:[]},
+  {id:"orchard",lv:2,cat:"tochi",name:"果樹園",yomi:"かじゅえん",
+   svg:`<circle cx="50" cy="55" r="22"/><path d="M50 33 Q52 25 59 23 M53 28 Q61 25 65 29"/>`,
+   desc:"「りんご」など果物の形がもとになっている。", confuse:["tea"]},
+  {id:"tea",lv:2,cat:"tochi",name:"茶畑",yomi:"ちゃばたけ",
+   svg:`<circle cx="50" cy="36" r="6" class="fill"/><circle cx="38" cy="58" r="6" class="fill"/><circle cx="62" cy="58" r="6" class="fill"/>`,
+   desc:"お茶の「実」を3つ並べた形。", confuse:["orchard"]},
+  {id:"broadleaf",lv:2,cat:"tochi",name:"広葉樹林",yomi:"こうようじゅりん",
+   svg:`<path d="M50 80 V54"/><circle cx="50" cy="40" r="19"/>`,
+   desc:"葉が丸い木の形から。針葉樹林と区別する。", confuse:["conifer"]},
+  {id:"conifer",lv:2,cat:"tochi",name:"針葉樹林",yomi:"しんようじゅりん",
+   svg:`<path d="M50 82 V64 M32 64 L50 26 L68 64 Z"/>`,
+   desc:"葉がとがった木（杉・松）の形から。", confuse:["broadleaf"]},
+
+  /* ---------- Lv3 上級（発展） ---------- */
+  {id:"triangulation",lv:3,cat:"sokuryo",name:"三角点",yomi:"さんかくてん",
+   svg:`<path d="M50 26 L74 70 L26 70 Z"/><circle cx="50" cy="58" r="3.5" class="fill"/>`,
+   desc:"位置をはかる「三角測量」の三角網から。", confuse:["benchmark"]},
+  {id:"benchmark",lv:3,cat:"sokuryo",name:"水準点",yomi:"すいじゅんてん",
+   svg:`<rect x="28" y="28" width="44" height="44"/><circle cx="50" cy="50" r="6" class="fill"/>`,
+   desc:"高さをはかる「標石（ひょうせき）」を真上から見た形。", confuse:["triangulation"]},
+  {id:"lighthouse",lv:3,cat:"meijirushi",name:"灯台",yomi:"とうだい",
+   svg:`<circle cx="50" cy="50" r="4.5" class="fill"/><path d="M50 50 V18 M50 50 V82 M50 50 H18 M50 50 H82 M50 50 L64 36 M50 50 L36 36 M50 50 L64 64 M50 50 L36 64"/>`,
+   desc:"光を放つ灯台を上から見た形から。", confuse:[]},
+  {id:"windmill",lv:3,cat:"meijirushi",name:"風車",yomi:"ふうしゃ",
+   svg:`<circle cx="50" cy="50" r="5" class="fill"/><path d="M50 50 L50 20 M50 20 L57 25 M50 50 L24 64 M24 64 L23 55 M50 50 L76 64 M76 64 L77 55"/>`,
+   desc:"円のまわりに3本の羽根。風力発電の風車。", confuse:[]},
+  {id:"monument",lv:3,cat:"meijirushi",name:"記念碑",yomi:"きねんひ",
+   svg:`<rect x="46" y="32" width="8" height="34" class="fill"/><path d="M36 66 H72"/>`,
+   desc:"石碑（せきひ）と、その「影」の形から。", confuse:["castle"]},
+  {id:"castle",lv:3,cat:"meijirushi",name:"城跡",yomi:"しろあと",
+   svg:`<path d="M28 70 V42 H44 L52 30 L60 42 H72 V70"/>`,
+   desc:"城を築いたときの「縄張り」の形から。", confuse:["monument"]}
+];
+
+/* ---------- 設定 ---------- */
+const LEVELS = [
+  {lv:1, badge:"初級", grade:"3年・必修", sample:"school"},
+  {lv:2, badge:"中級", grade:"4年でひろがる", sample:"port"},
+  {lv:3, badge:"上級", grade:"発展・高学年", sample:"triangulation"}
+];
+const MAX_Q = 10;
+
+/* ---------- 状態 ---------- */
+let state = { lv:1, mode:"sym2name", questions:[], idx:0, score:0, wrong:[], answered:false };
+
+/* ---------- ヘルパー ---------- */
+const $ = sel => document.querySelector(sel);
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function poolOf(lv){ return SYMBOLS.filter(s=>s.lv===lv); }
+function byId(id){ return SYMBOLS.find(s=>s.id===id); }
+function ruby(s){ return `<ruby>${s.name}<rt>${s.yomi}</rt></ruby>`; }
+function symSvg(s){ return `<svg class="sym" viewBox="0 0 100 100" role="img" aria-label="${s.name}の地図記号">${s.svg}</svg>`; }
+function show(id){ document.querySelectorAll(".screen").forEach(e=>e.classList.remove("active")); $("#"+id).classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); }
+
+/* 誤答（ダミー選択肢）づくり：まちがえやすい記号→同じ仲間→ランダム の順 */
+function pickOptions(answer, pool){
+  const others = pool.filter(s=>s.id!==answer.id);
+  const chosen = [];
+  const add = list => list.forEach(s=>{ if(chosen.length<3 && !chosen.some(c=>c.id===s.id)) chosen.push(s); });
+  add(shuffle(others.filter(s=>answer.confuse.includes(s.id))));
+  add(shuffle(others.filter(s=>s.cat===answer.cat)));
+  add(shuffle(others));
+  return shuffle([answer, ...chosen.slice(0,3)]);
+}
+
+function buildQuestions(lv){
+  const pool = poolOf(lv);
+  const order = shuffle(pool).slice(0, Math.min(MAX_Q, pool.length));
+  return order.map(ans => ({ answer:ans, options:pickOptions(ans,pool) }));
+}
+
+/* ---------- ホーム描画 ---------- */
+function renderHome(){
+  const wrap = $("#levels");
+  wrap.innerHTML = LEVELS.map(L=>{
+    const n = poolOf(L.lv).length;
+    return `<button class="lv" data-lv="${L.lv}" data-on="${L.lv===state.lv?1:0}">
+      <span class="tick">✓</span>
+      <span class="head">
+        <span class="badge">${L.badge}</span>
+        <h3>レベル${L.lv}</h3>
+        <p class="grade">${L.grade}</p>
+      </span>
+      <span class="mini">${symSvg(byId(L.sample))}</span>
+      <p class="count">${Math.min(MAX_Q,n)}問</p>
+    </button>`;
+  }).join("");
+  wrap.querySelectorAll(".lv").forEach(b=>{
+    b.addEventListener("click",()=>{
+      state.lv = +b.dataset.lv;
+      wrap.querySelectorAll(".lv").forEach(x=>x.dataset.on = (x===b?"1":"0"));
+    });
+  });
+  $("#modes").querySelectorAll(".mode").forEach(b=>{
+    b.addEventListener("click",()=>{
+      state.mode = b.dataset.mode;
+      $("#modes").querySelectorAll(".mode").forEach(x=>x.dataset.on = (x===b?"1":"0"));
+    });
+  });
+}
+
+/* ---------- クイズ描画 ---------- */
+function startQuiz(){
+  state.questions = buildQuestions(state.lv);
+  state.idx = 0; state.score = 0; state.wrong = [];
+  $("#qtotal").textContent = state.questions.length;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  state.answered = false;
+  const q = state.questions[state.idx];
+  $("#qnow").textContent = state.idx+1;
+  $("#bar").style.width = (state.idx/state.questions.length*100)+"%";
+  $("#feedback").classList.remove("show");
+
+  const stage = $("#stage");
+  const opts = $("#opts");
+  opts.className = "opts";
+
+  if(state.mode==="sym2name"){
+    $("#ask").innerHTML = `この地図記号は？`;
+    stage.innerHTML = `<div class="mapcard"><span class="corner"></span>${symSvg(q.answer)}</div>`;
+    opts.innerHTML = q.options.map(s=>`<button class="opt name" data-id="${s.id}">${ruby(s)}</button>`).join("");
+  } else {
+    $("#ask").innerHTML = `<em>「${ruby(q.answer)}」</em>の地図記号は？`;
+    stage.innerHTML = "";
+    opts.innerHTML = q.options.map(s=>`<button class="opt figure" data-id="${s.id}" aria-label="${s.name}"><span class="symbox">${symSvg(s)}</span></button>`).join("");
+  }
+  opts.querySelectorAll(".opt").forEach(b=> b.addEventListener("click",()=>choose(b)));
+}
+
+function choose(btn){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.idx];
+  const pickedId = btn.dataset.id;
+  const correct = pickedId === q.answer.id;
+  const opts = $("#opts");
+
+  opts.querySelectorAll(".opt").forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.id === q.answer.id) b.classList.add("correct");
+    if(b.dataset.id === pickedId && !correct) b.classList.add("wrong");
+  });
+  btn.classList.add(correct ? "pulse" : "shake");
+
+  if(correct){ state.score++; }
+  else{ state.wrong.push(q.answer); }
+
+  const card = $("#fbcard"), head = $("#fbhead"), desc = $("#fbdesc");
+  card.className = "fbcard " + (correct ? "ok":"ng");
+  head.innerHTML = correct ? "◯ せいかい！" : "× おしい！";
+  desc.innerHTML = `<span class="ans">${q.answer.name}（${q.answer.yomi}）</span>… ${q.answer.desc}`;
+  $("#nextBtn").textContent = (state.idx === state.questions.length-1) ? "けっかを見る ›" : "次へ ›";
+  $("#feedback").classList.add("show");
+}
+
+function nextQuestion(){
+  if(state.idx < state.questions.length-1){
+    state.idx++;
+    renderQuestion();
+  } else {
+    $("#bar").style.width = "100%";
+    renderResult();
+  }
+}
+
+/* ---------- けっか描画 ---------- */
+function renderResult(){
+  const total = state.questions.length, sc = state.score;
+  const pct = sc/total;
+  $("#resScore").textContent = sc;
+  $("#resTotal").textContent = total;
+  $("#resLevel").textContent = "レベル"+state.lv+" の けっか";
+
+  let c;
+  if(pct===1) c="かんぺき！地図記号マスター！";
+  else if(pct>=0.8) c="すごい！よくできました！";
+  else if(pct>=0.6) c="いいね！その調子！";
+  else if(pct>=0.4) c="もう少し！復習してみよう。";
+  else c="ファイト！もう一度ちょうせん！";
+  $("#resComment").textContent = c;
+
+  const box = $("#reviewbox");
+  if(state.wrong.length===0){
+    box.innerHTML = `<h4><span class="dot" style="background:var(--green)"></span>まちがえた記号</h4><p class="allright">ぜんもん正解！まちがいはありません 🎉</p>`;
+  } else {
+    const rows = state.wrong.map(s=>`<div class="rev">
+        <span class="symbox">${symSvg(s)}</span>
+        <span class="txt"><b>${s.name}（${s.yomi}）</b><p>${s.desc}</p></span>
+      </div>`).join("");
+    box.innerHTML = `<h4><span class="dot"></span>まちがえた記号（${state.wrong.length}）</h4>${rows}`;
+  }
+  show("result");
+}
+
+/* ---------- イベント ---------- */
+$("#startBtn").addEventListener("click", startQuiz);
+$("#nextBtn").addEventListener("click", nextQuestion);
+$("#backBtn").addEventListener("click", ()=>{ if(confirm("クイズをやめてトップにもどりますか？")) show("home"); });
+$("#retryBtn").addEventListener("click", startQuiz);
+$("#homeBtn").addEventListener("click", ()=> show("home"));
+
+renderHome();
+</script>
+</body>
+</html>
