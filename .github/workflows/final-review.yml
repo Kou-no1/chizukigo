@@ -1,0 +1,56 @@
+name: Final UI review and latest introduction
+on:
+  push:
+    branches: ["release/v16-ui-media"]
+    paths: ["tools/build_intro_v16.cjs", "tests/ui-audit.cjs", ".github/workflows/final-review.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chizukigo-v16-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/release/v16-ui-media'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Japanese fonts, Chromium and media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify all educational functions and art files
+        run: |
+          node tests/release-check.cjs
+          node --test tests/*.test.cjs
+          node tests/browser-smoke.cjs
+      - name: Audit narrow, mobile landscape, tablet and desktop screens
+        env:
+          UI_REVIEW_DIR: .ui-review
+        run: node tests/ui-audit.cjs
+      - name: Render latest real-screen vertical MP4
+        run: node tools/build_intro_v16.cjs
+      - name: Upload visual review materials
+        uses: actions/upload-artifact@v4
+        with:
+          name: chizukigo-v16-review
+          path: |
+            guide/media/introduction.mp4
+            .media-work/frame-*.png
+            .ui-review/*.png
+            .ui-review/audit.json
+          include-hidden-files: true
+      - name: Commit verified introduction video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide/media/introduction.mp4
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish latest introduction MP4 from actual application screens"
+          git push origin HEAD:refs/heads/release/v16-ui-media
