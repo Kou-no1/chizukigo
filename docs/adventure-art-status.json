@@ -1,10 +1,22 @@
 {
-  "status": "pack_prepared_not_registered",
+  "status": "registered",
   "registered": [
+    "badge-all",
+    "badge-first",
+    "badge-large",
+    "badge-perfect",
+    "badge-race",
+    "badge-story",
+    "badge-ten",
+    "badge-treasure",
+    "chest-closed",
+    "chest-open",
     "coast",
     "fields",
     "hill",
-    "town"
+    "owl",
+    "town",
+    "world"
   ],
   "pack": "chizukigo_adventure_art_v15.zip",
   "packSha256": "edf184d7b4916dd717778b3226d41992b5ee6f72e3564ec263715699a946f549",
@@ -22,20 +34,7 @@
     "badge-treasure",
     "badge-story"
   ],
-  "pending": [
-    "badge-all",
-    "badge-first",
-    "badge-large",
-    "badge-perfect",
-    "badge-race",
-    "badge-story",
-    "badge-ten",
-    "badge-treasure",
-    "chest-closed",
-    "chest-open",
-    "owl",
-    "world"
-  ],
+  "pending": [],
   "notes": "Existing four stage landscapes preserved. New owl and chest frames use GPT Images cutouts; world is a text-free landscape crop. Eight 134px badge faces isolated from labeled concept artwork, with captions removed; no baked UI or status labels are used.",
   "previousStageHashes": {
     "coast": "89054c41e3a41e0a03d062ad4032fc012cdb137034a1d6f9428c6ae8f79487a5",
