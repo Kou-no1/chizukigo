@@ -103,7 +103,7 @@ def main():
     REGISTRY.write_text(registry,encoding="utf-8")
     sw=ROOT/"sw.js";s=sw.read_text(encoding="utf-8")
     suffix=hashlib.sha256(MANIFEST.read_bytes()).hexdigest()[:12]
-    s,n=re.subn(r'const CACHE="[^"]+";',f'const CACHE="chizukigo-v14-adventure-art-{suffix}";',s,count=1)
+    s,n=re.subn(r'const CACHE="[^"]+";',f'const CACHE="chizukigo-v15-adventure-art-{suffix}";',s,count=1)
     require(n==1,"Cache version not found");sw.write_text(s,encoding="utf-8")
     status=ROOT/"docs/adventure-art-status.json"
     st=json.loads(status.read_text(encoding="utf-8"))
