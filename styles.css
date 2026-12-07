@@ -84,3 +84,20 @@ body.mono{filter:grayscale(1)}body.mono .correct{border-style:double!important}b
 
 /* A spatially accurate compass rose: north at the top, east at the right. */
 .geo-directions{grid-template-columns:repeat(3,minmax(0,1fr));max-width:450px}.geo-compass-center{display:grid;place-items:center;min-height:54px;background:#e5e9df!important;border:1px dashed #adbbb0!important;border-radius:50%!important;aspect-ratio:1;max-height:70px;align-self:center;justify-self:center;width:58px;color:#73877d;font-size:20px}.geo-compass>div.geo-compass-center{font-size:20px}.geo-maker>.geo-puzzle-actions:first-child{margin:0 0 13px}
+
+/* Adventure art pass: preserve complete landscapes and keep learning grids uncluttered. */
+.adventure-stage .adventure-stage-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0!important}
+.adventure-stage:not(:disabled):hover{border-color:#9b855e;box-shadow:0 4px 0 #b9ab8e55}
+.adventure-stage>div{display:flex;flex-direction:column;gap:4px;padding:13px 15px 15px}
+.adventure-stage strong{line-height:1.35;margin:2px 0}.adventure-stage small{line-height:1.5}
+.adventure-world .adventure-stage-art{aspect-ratio:4/3}
+.adventure-world{gap:42px 48px;padding:24px;box-shadow:inset 0 0 0 5px #fff8e8,0 3px 0 #ddd1b7}
+.adventure-world .adventure-stage{border-radius:16px}.adventure-world .stage-locked .adventure-stage-art{filter:grayscale(.8);opacity:.58}
+.adventure-world-painting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;pointer-events:none;z-index:-1}
+.adventure-stage-banner{border-left:5px solid #5789a3}.adventure-stage-banner[data-landscape="fields"]{border-left-color:#7c9450}.adventure-stage-banner[data-landscape="hill"]{border-left-color:#69866f}.adventure-stage-banner[data-landscape="coast"]{border-left-color:#4d91ac}
+.adventure-stage-banner .adventure-stage-art{width:115px;height:72px;object-fit:cover;aspect-ratio:auto}.adventure-owl-image{object-fit:contain}
+.adventure-medal-art{display:block;width:100%;height:100%;object-fit:contain}.badge-locked .adventure-medal-art{filter:grayscale(1);opacity:.5}
+.treasure-raster{display:block;position:relative;width:68px;aspect-ratio:1;max-width:88%}.treasure-raster .chest-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.treasure-raster .chest-image-closed{opacity:0}.chest-animated .chest-image-closed{animation:chestRasterClosed .6s ease both}.chest-animated .chest-image-open{animation:chestRasterOpen .6s ease both}@keyframes chestRasterClosed{0%,30%{opacity:1}100%{opacity:0}}@keyframes chestRasterOpen{0%,30%{opacity:0}100%{opacity:1}}
+@media(max-width:700px){.adventure-world{padding:12px;gap:26px 18px}.adventure-stage>div{padding:9px}.adventure-stage p{line-height:1.45}.adventure-world .adventure-stage strong{font-size:15px}.adventure-stage-banner .adventure-stage-art{width:75px;height:52px}.adventure-stage-banner{border-left-width:4px}}
+@media(max-width:350px){.adventure-world{gap:22px 12px;padding:9px}.adventure-world .adventure-stage>div{padding:8px}.adventure-world .adventure-stage strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.chest-animated .chest-image-closed,.chest-animated .chest-image-open{animation:none!important}}
