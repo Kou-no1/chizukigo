@@ -1,0 +1,46 @@
+# GPT Images イラスト制作台帳
+
+状態: 未生成（全29点）。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
+
+## 共通プロンプト
+小学校社会科の地図記号図鑑用の上質な絵本イラスト。日本の風景・建物。淡い水彩と細い色鉛筆の質感、明快なシルエット、自然な日光、落ち着いた青・クリーム・レンガ色、背景は簡潔。横4:3、余白を十分に確保。文字、数字、ロゴ、地図記号、透かし、枠線は一切入れない。対象物は明確で、隣接する別の記号と混同しない。
+
+| ID | 題材 | 保存先 | 状態 |
+|---|---|---|---|
+| school | 日本の小学校、校舎と校庭 | assets/illustrations/school.webp | 未生成 |
+| hospital | 日本の救急病院の建物と救急車 | assets/illustrations/hospital.webp | 未生成 |
+| post | 日本の郵便局と郵便ポスト | assets/illustrations/post.webp | 未生成 |
+| shrine | 神社の鳥居と参道 | assets/illustrations/shrine.webp | 未生成 |
+| temple | 日本の寺院の本堂 | assets/illustrations/temple.webp | 未生成 |
+| rice | 水田と稲の切り株 | assets/illustrations/rice.webp | 未生成 |
+| field | 畑と二葉の苗 | assets/illustrations/field.webp | 未生成 |
+| factory | 工場の機械と歯車 | assets/illustrations/factory.webp | 未生成 |
+| fire | 消防署と消防車、昔のさすまた | assets/illustrations/fire.webp | 未生成 |
+| koban | 町の交番 | assets/illustrations/koban.webp | 未生成 |
+| library | 図書館と開いた本 | assets/illustrations/library.webp | 未生成 |
+| cityhall | 日本の市役所 | assets/illustrations/cityhall.webp | 未生成 |
+| townhall | 小さな町の役場 | assets/illustrations/townhall.webp | 未生成 |
+| police | 日本の警察署 | assets/illustrations/police.webp | 未生成 |
+| museum | 博物館の建物 | assets/illustrations/museum.webp | 未生成 |
+| eldercare | 老人ホームの建物と杖 | assets/illustrations/eldercare.webp | 未生成 |
+| powerplant | 発電所と送電設備 | assets/illustrations/powerplant.webp | 未生成 |
+| port | 港湾と大型船のいかり | assets/illustrations/port.webp | 未生成 |
+| hotspring | 温泉の湯と湯けむり | assets/illustrations/hotspring.webp | 未生成 |
+| orchard | リンゴと梨の果樹園 | assets/illustrations/orchard.webp | 未生成 |
+| tea | 茶畑とお茶の実 | assets/illustrations/tea.webp | 未生成 |
+| broadleaf | 広葉樹とその影 | assets/illustrations/broadleaf.webp | 未生成 |
+| conifer | 針葉樹とその影 | assets/illustrations/conifer.webp | 未生成 |
+| triangulation | 山の三角点の標石 | assets/illustrations/triangulation.webp | 未生成 |
+| benchmark | 水準点の標石 | assets/illustrations/benchmark.webp | 未生成 |
+| lighthouse | 海辺の灯台 | assets/illustrations/lighthouse.webp | 未生成 |
+| windmill | 風力発電の風車 | assets/illustrations/windmill.webp | 未生成 |
+| monument | 石の記念碑 | assets/illustrations/monument.webp | 未生成 |
+| castle | 城跡の石垣 | assets/illustrations/castle.webp | 未生成 |
+
+## 採用手順
+- GPT Imagesで1題材ずつ生成し、形状と題材を目視確認する。誤り・重複・文字混入は不採用。
+- WebPに変換し、640×480前後、実ファイルの読み込みと画像サイズを検査する。
+- 対応するIDのartReadyをtrueに更新。図鑑詳細のみで表示、クイズの記号問題には答えのヒントとして表示しない。
+- スマートフォン、タブレット、Chromebookで記号の見やすさ・画像欠落・横スクロールを確認する。
+
+出典：国土地理院「地図記号一覧」 https://www.gsi.go.jp/kohokocho/map-sign-tizukigou-2022-itiran.html と「こんなにいっぱい地図記号」 https://www.gsi.go.jp/common/000248794.pdf 。記号は学習用に拡大・簡略化した独自SVGであり、国土地理院の配布原図そのものではない。
