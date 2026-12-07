@@ -48,3 +48,8 @@
 ## Phase 2
 - GPT Imagesで表紙原画を生成済み（2026-12-07）。リポジトリへのバイナリ転送未実施。保存先は `assets/cover.webp`。
 - `tools/import_art.py` を追加。承認済み素材をWebPに変換し、実ファイルを検証してフラグを更新する。
+
+## Phase 3（2026-12-07）
+表紙および図鑑10点をGPT Imagesで生成済み。図鑑の内訳: school, koban, orchard, field, rice, fire, shrine, temple, post, hospital。警察署 police は交番 koban と別題材のため未生成。素材はWebP変換・寸法・復号・SHA-256重複検査済み、外部素材パックとして準備。リポジトリへのバイナリ転送は未実施のため、artReady/COVER_READYはこのコミットでは変更しない。
+
+インポート: `python tools/import_art.py /path/to/extracted-pack`。同じID・ファイル名の対応を検証し、実ファイルが存在し復号できる場合だけフラグを更新する。素材の原寸WebPを保持する。生成済み原画の再生成は不要。

@@ -1,28 +1,69 @@
 #!/usr/bin/env python3
-"""Import approved, individually named art from a local folder. Requires Pillow."""
-import sys,json
+"""Import verified, individually named GPT Images or an extracted asset bundle.
+Usage: python tools/import_art.py <folder>
+Requires Pillow. Never enables an asset until the corresponding WebP is decoded.
+"""
+import hashlib
+import json
+import sys
 from pathlib import Path
-from PIL import Image,ImageOps
-root=Path(__file__).resolve().parents[1]; source=Path(sys.argv[1]); file=root/"symbols.js"
-data=json.loads(file.read_text(encoding="utf-8").split("const SYMBOLS = ",1)[1].split(";\n",1)[0])
+from PIL import Image, ImageOps
+
+root = Path(__file__).resolve().parents[1]
+source = Path(sys.argv[1]).resolve()
+file = root / "symbols.js"
+raw = file.read_text(encoding="utf-8")
+data = json.loads(raw.split("const SYMBOLS = ",1)[1].split(";\n",1)[0])
+ids = ["cover"] + [s["id"] for s in data]
+if not source.is_dir():
+    raise SystemExit("Specify an existing extracted folder.")
 def locate(stem):
-    paths=[p for p in source.iterdir() if p.stem==stem and p.suffix.lower() in {".png",".jpg",".jpeg",".webp"}]
-    if len(paths)>1: raise ValueError(f"Duplicate: {stem}")
+    dirs = [source, source / "assets", source / "assets" / "illustrations", source / "illustrations"]
+    paths = sorted({p.resolve() for d in dirs if d.is_dir() for p in d.iterdir() if p.stem == stem and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}})
+    if len(paths) > 1:
+        raise ValueError(f"Duplicate input: {stem}")
     return paths[0] if paths else None
-def convert(src,dest,size):
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    with Image.open(src) as im:
-        im=ImageOps.exif_transpose(im).convert("RGB")
-        if im.width<300 or im.height<200: raise ValueError(f"Source too small: {src}")
-        im.thumbnail(size,Image.Resampling.LANCZOS); im.save(dest,"WEBP",quality=86,method=6)
-    with Image.open(dest) as out: out.verify()
-cover=locate("cover")
-if cover: convert(cover,root/"assets/cover.webp",(1200,800))
+def verify(path):
+    with Image.open(path) as im:
+        if im.format != "WEBP" or im.width < 300 or im.height < 200:
+            raise ValueError(f"Invalid image: {path}")
+        dims = im.size
+        im.load()
+    return {"width": dims[0], "height": dims[1], "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+def convert(src, dest, bounds):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if src.resolve() == dest.resolve():
+        verify(dest)
+        return
+    if src.suffix.lower() == ".webp":
+        verify(src)
+        dest.write_bytes(src.read_bytes())
+    else:
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            if im.width < 300 or im.height < 200:
+                raise ValueError(f"Source too small: {src}")
+            im.thumbnail(bounds, Image.Resampling.LANCZOS)
+            im.save(dest, "WEBP", quality=86, method=6)
+    verify(dest)
+paths = {"cover": root / "assets/cover.webp", **{s["id"]: root / s["art"] for s in data}}
+for id in ids:
+    src = locate(id)
+    if src:
+        convert(src, paths[id], (1200,800) if id == "cover" else (768,576))
+manifest = []
+seen = set()
+for id, dest in paths.items():
+    if dest.is_file():
+        item = {"id": id, "path": str(dest.relative_to(root)), **verify(dest)}
+        if item["sha256"] in seen:
+            raise ValueError(f"Duplicate image content: {id}")
+        seen.add(item["sha256"])
+        manifest.append(item)
+ready = {m["id"] for m in manifest}
 for s in data:
-    img=locate(s["id"]); dest=root/s["art"]
-    if img: convert(img,dest,(768,576))
-    s["artReady"]=dest.is_file()
-    if s["artReady"]:
-        with Image.open(dest) as out: out.verify()
-file.write_text("/* GSI-based enlarged learning diagrams */\nconst SYMBOLS = "+json.dumps(data,ensure_ascii=False,indent=2)+";\nconst COVER_READY = "+str((root/"assets/cover.webp").is_file()).lower()+";\n",encoding="utf-8")
-print("Cover:",(root/"assets/cover.webp").is_file(),"illustrations:",sum(s["artReady"] for s in data),"/",len(data))
+    s["artReady"] = s["id"] in ready
+(root / "assets").mkdir(exist_ok=True)
+(root / "assets" / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+file.write_text("/* GSI-based enlarged learning diagrams */\nconst SYMBOLS = "+json.dumps(data,ensure_ascii=False,indent=2)+";\nconst COVER_READY = "+str("cover" in ready).lower()+";\n",encoding="utf-8")
+print("Cover:", "cover" in ready, "illustrations:", sum(s["artReady"] for s in data), "/", len(data))

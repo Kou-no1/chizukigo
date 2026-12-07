@@ -10,3 +10,9 @@
 - 6×5の町づくり、3背景、自由制作と3つの方位ミッション、消しゴム・Undo・自動保存・凡例。
 - 国土地理院パンフレット原図を目視で確認して記号の略図を修正（https://www.gsi.go.jp/common/000248794.pdf）。
 - 表紙原画はGPT Imagesで生成済み、バイナリ転送は未実施。承認済み素材を `python tools/import_art.py /path/to/approved-art`（Pillow必要）で取り込める。
+
+## Phase 3
+- 図鑑カードにイラスト＋地図記号を表示（登録済み素材のみ）、クイズの解答後に関連イラスト表示、画像欠落時フォールバック。
+- 町づくりのお手本2種類、方位ミッションのクリア演出、配置数、印刷、スマホで地図への移動ボタン。
+- 表紙1点と図鑑10点は生成・WebP最適化済みの外部素材パック。リポジトリに画像ファイルが未登録の間は従来のSVG表示を維持。
+- ZIPを展開し `python tools/import_art.py /path/to/extracted-pack` （Pillow必要）。`node --test tests/symbols.test.cjs` で登録状態を検証する。
