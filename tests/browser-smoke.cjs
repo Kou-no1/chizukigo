@@ -31,7 +31,18 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://l
   const bestText=await page.locator(".race-ready-best b").innerText();await page.reload();await click("map");assert.equal(await page.locator(".best-time").innerText(),bestText);await click("race-ready");await click("race-start");await click("map");assert.equal(await page.locator(".race-history-row").count(),1);
   // Load a second historical time, equivalent to an existing user's older record.
   await page.evaluate(()=>{const k="chizukigo.map-race.v1",s=JSON.parse(localStorage.getItem(k));s.history.push({...s.best,cs:s.best.cs+500,date:s.best.date-86400000});localStorage.setItem(k,JSON.stringify(s));});
-  await page.reload();await click("map");await page.locator(".race-trend-chart").waitFor();assert.equal(await page.locator(".race-trend-chart circle").count(),2);assert.equal(await page.locator(".best-time").innerText(),bestText);await check();await click("home");
+  await page.reload();await click("map");await page.locator(".race-trend-chart").waitFor();assert.equal(await page.locator(".race-trend-chart circle").count(),2);assert.equal(await page.locator(".best-time").innerText(),bestText);await page.locator(".explorer-rank").waitFor();await check();
+  await click("race-ready","perfect");await click("race-start");
+  const perfectTarget=await page.locator(".race-question ruby").evaluate(el=>el.firstChild.textContent);
+  const perfectId=data.find(s=>s.name===perfectTarget).id;
+  const perfectWrong=await page.locator(".race-marker").evaluateAll((els,id)=>els.find(el=>!el.dataset.value.endsWith(":"+id)).dataset.value,perfectId);
+  await click("race-pick",perfectWrong);await page.locator(".weak-correct-symbol").waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem("chizukigo.map-race.perfect.v1")),null);await click("map");
+  await click("race-ready","large");await click("race-start");assert.equal(await page.locator(".large-race-map .race-marker").count(),12);
+  const boxes=await page.locator(".large-race-map .race-marker").evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+  assert.ok(boxes.every(b=>b.w>=48&&b.h>=48));for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(a.x+a.w<=b.x+0.5||b.x+b.w<=a.x+0.5||a.y+a.h<=b.y+0.5||b.y+b.h<=a.y+0.5,"overlapping markers");}
+  await check();await click("map");await click("weak-ready");await page.locator(".weak-list").waitFor();await click("weak-start");const weakN=Number((await page.locator(".page-head p").innerText()).match(/\/ (\d+) 問/)[1]);assert.ok(weakN>=1&&weakN<=10);
+  for(let i=0;i<weakN;i++){const name=await page.locator(".question ruby").evaluate(el=>el.firstChild.textContent);const id=data.find(s=>s.name===name).id;await click("map-answer",id);await click("map-next");}
+  await page.locator(".finish-time").waitFor();assert.equal((await page.locator(".finish-time").innerText()).trim(),weakN+" / "+weakN);await check();await click("home");
   await click("town");await click("town-cell","0");assert.equal(await page.locator(".town-cell.occupied").count(),1);await click("town-undo");assert.equal(await page.locator(".town-cell.occupied").count(),0);await check();await click("home");
   await click("classroom");await click("class-open","exam-setup");await click("class-kind","test");await click("class-count","5");await click("class-start");for(let i=0;i<5;i++){await click("class-pick");assert.equal(await page.locator(".feedback,.correct,.wrong").count(),0);await click("class-next");}await page.locator(".exam-result").waitFor();await check();await click("class-menu");
   await click("class-open","compare");await click("class-pair","4");assert.ok((await page.locator(".compare-grid").innerText()).includes("針葉樹林"));await check();await click("class-menu");
