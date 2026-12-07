@@ -40,3 +40,11 @@
 2. GitHub Actions「Import approved illustration pack」が起動する設計。検証後に全30画像の登録・採用フラグ・キャッシュ更新・単体テスト・実Chromiumの3画面サイズでの検証を行い、成功時だけ画像を刷新ブランチにコミットする。失敗時は自動コミットしない。Actionsの書き込み権限が必要。mainは変更しない。
 3. Actionsが実行できない場合、ローカルで `python tools/import_pack.py chizukigo_release_candidate_assets.zip` → `node tests/release-check.cjs` → `node --test tests/*.test.cjs`。実ブラウザは `npm install --no-save --package-lock=false playwright@1.56.1`、`npx playwright install chromium`、`node tests/browser-smoke.cjs`。
 4. 画像登録・原図・動作確認の結果を確認してからPRをマージ。実機iOS/Androidは別途確認。横長暫定6点とシート切り出し10点は必要に応じて個別原画へ交換可能。
+
+## 公開状況（Phase 6完了時点）
+- 2026-12-07、mainに全30画像を登録しGitHub Pagesのデプロイ成功。全画像登録状態でNode15件と実Chromiumの3画面サイズの検証成功。
+- 公開URL: https://manabitane.jp/chizukigo/。実機・端末読み上げは未検証。記号は学習用拡大略図。13個別原画・10切り出し・6横長暫定素材。
+
+## Phase 7：発信・配布
+- 先生・保護者向け紹介ページ `guide/`、A4お試し問題10問＋解答 `guide/worksheet.html`、SNS原稿 `docs/social-launch.md` を追加。
+- `tools/build_media.cjs` は実Chromiumの画面を撮影し、1080×1920の字幕付き無音MP4と2ページのA4 PDFを生成・検査する。発信素材は専用ブランチのActionsで作成する。

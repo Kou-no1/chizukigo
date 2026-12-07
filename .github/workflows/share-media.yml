@@ -1,0 +1,47 @@
+name: Build Phase 7 share media
+on:
+  push:
+    branches: ["release/phase7-guide-media"]
+    paths: ["tools/build_media.cjs", "guide/**", ".github/workflows/share-media.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chizukigo-phase7-media
+  cancel-in-progress: false
+jobs:
+  media:
+    if: github.ref == 'refs/heads/release/phase7-guide-media'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chromium, media tools and Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg poppler-utils fonts-noto-cjk
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Generate video and printable PDF
+        run: node tools/build_media.cjs
+      - name: Upload review files
+        uses: actions/upload-artifact@v4
+        with:
+          name: chizukigo-phase7-review
+          path: |
+            guide/media/introduction.mp4
+            guide/worksheet.pdf
+            .media-work/frame-*.png
+            .media-work/worksheet-*.png
+          include-hidden-files: true
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide/media/introduction.mp4 guide/worksheet.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add verified introduction video and A4 sample PDF"
+          git push origin HEAD:refs/heads/release/phase7-guide-media
