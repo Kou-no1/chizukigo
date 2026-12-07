@@ -1,0 +1,51 @@
+name: Import adventure artwork
+on:
+  push:
+    branches: ["adventure-art-v14"]
+    paths: ["chizukigo_adventure_art.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: adventure-art-v14-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/adventure-art-v14'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify the approved pack and import actual WebP files
+        run: |
+          python -m pip install "Pillow>=10,<13"
+          python tools/import_adventure_art.py chizukigo_adventure_art.zip --expected-ids town,fields,hill,coast --expected-sha256 cc3a66effe973c4eeae5443dbf15595f0adeac6c4119bf182d1c440487ae65d4
+          node -e 'const fs=require("node:fs"),vm=require("node:vm");const art=vm.runInNewContext(fs.readFileSync("adventure-art.js","utf8")+"\nADVENTURE_ART");if(!["town","fields","hill","coast"].every(id=>art[id]))throw Error("Missing verified stage assets")'
+      - name: Test actual art, learning features and offline use
+        env:
+          ADVENTURE_REVIEW_DIR: .adventure-review
+        run: |
+          node --test tests/*.test.cjs
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/browser-smoke.cjs
+      - name: Upload review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: adventure-art-review
+          path: .adventure-review/*.png
+          include-hidden-files: true
+      - name: Commit verified art on the review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/adventure adventure-art.js docs/adventure-art-status.json sw.js
+          git rm chizukigo_adventure_art.zip
+          git commit -m "Register four verified GPT Images adventure landscapes"
+          git push origin HEAD:refs/heads/adventure-art-v14
