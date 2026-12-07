@@ -44,3 +44,7 @@
 - スマートフォン、タブレット、Chromebookで記号の見やすさ・画像欠落・横スクロールを確認する。
 
 出典：国土地理院「地図記号一覧」 https://www.gsi.go.jp/kohokocho/map-sign-tizukigou-2022-itiran.html と「こんなにいっぱい地図記号」 https://www.gsi.go.jp/common/000248794.pdf 。記号は学習用に拡大・簡略化した独自SVGであり、国土地理院の配布原図そのものではない。
+
+## Phase 2
+- GPT Imagesで表紙原画を生成済み（2026-12-07）。リポジトリへのバイナリ転送未実施。保存先は `assets/cover.webp`。
+- `tools/import_art.py` を追加。承認済み素材をWebPに変換し、実ファイルを検証してフラグを更新する。

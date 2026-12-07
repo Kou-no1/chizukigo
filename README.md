@@ -5,3 +5,8 @@
 - 学習記録は端末内 localStorage の chizukigo.progress.v2 に保存する。外部送信なし。
 - 記号は公開資料と照合して描き直した拡大略図（原図の寸法・細部を完全再現したものではない）。GPT Imagesの施設イラストは未生成。制作台帳参照。
 - ローカル確認: リポジトリのindex.htmlをブラウザで開く。自動テスト: node --test tests/symbols.test.cjs。
+
+## Phase 2
+- 6×5の町づくり、3背景、自由制作と3つの方位ミッション、消しゴム・Undo・自動保存・凡例。
+- 国土地理院パンフレット原図を目視で確認して記号の略図を修正（https://www.gsi.go.jp/common/000248794.pdf）。
+- 表紙原画はGPT Imagesで生成済み、バイナリ転送は未実施。承認済み素材を `python tools/import_art.py /path/to/approved-art`（Pillow必要）で取り込める。
