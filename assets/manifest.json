@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cover",
+    "path": "assets/cover.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 363544,
+    "sha256": "e78edf5e9d805849f2dbccea80fc3c227846997304da1c6e4f525d372c487444"
+  },
+  {
+    "id": "school",
+    "path": "assets/illustrations/school.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 96688,
+    "sha256": "ff87c3cd41dcf03314483f65a60aee1ecd1a5b4d9f810c6ee1c93ab087a70f18"
+  },
+  {
+    "id": "hospital",
+    "path": "assets/illustrations/hospital.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 94416,
+    "sha256": "8509a8f478b5ffd501096f0922eda0540de7f8f64513bf662128160ae315873d"
+  },
+  {
+    "id": "post",
+    "path": "assets/illustrations/post.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 84384,
+    "sha256": "e4c2c76bafcdc01759e4e36215ef8d3fbd5c5a433bf6180ac6869f82c499df54"
+  },
+  {
+    "id": "shrine",
+    "path": "assets/illustrations/shrine.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 113442,
+    "sha256": "bb5d5ba604cf9a9aa99c90040cdb4b638e625cae9a18196fdba2f9e412f865c0"
+  },
+  {
+    "id": "temple",
+    "path": "assets/illustrations/temple.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 115740,
+    "sha256": "b7bd1b760486d9176a5eee8f705b3c13f438815278a8446258129c91477fdd5e"
+  },
+  {
+    "id": "rice",
+    "path": "assets/illustrations/rice.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 107568,
+    "sha256": "16d0eee5768d81173a6ede2c81abdd93c69b264c6d3db93c6c6eead54ea359a6"
+  },
+  {
+    "id": "field",
+    "path": "assets/illustrations/field.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 131040,
+    "sha256": "8b624369c25dcbaf69ffa693e45757df2be9461165194afdc43072703a7b8eb5"
+  },
+  {
+    "id": "factory",
+    "path": "assets/illustrations/factory.webp",
+    "width": 960,
+    "height": 720,
+    "bytes": 266592,
+    "sha256": "50843c7d494b9c3bb1441003f18d392eabb8fad4c9b57e9dfc57d7e95ba81d9e"
+  },
+  {
+    "id": "fire",
+    "path": "assets/illustrations/fire.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 91882,
+    "sha256": "6b6aedc7d1a638d127e3ef4f6dc554551f3515e87bbd509565117493c139e4cb"
+  },
+  {
+    "id": "koban",
+    "path": "assets/illustrations/koban.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 92838,
+    "sha256": "496ba1d36d2437152325d9b0eb1e43a0fc124eef5e8b1b64efeb53dfd4d3ac26"
+  },
+  {
+    "id": "library",
+    "path": "assets/illustrations/library.webp",
+    "width": 714,
+    "height": 533,
+    "bytes": 131382,
+    "sha256": "01e342695c7bef7ceec7b3b0eb7cd46b59a3462c6066aed4c3bfd5967b2f37f1"
+  },
+  {
+    "id": "cityhall",
+    "path": "assets/illustrations/cityhall.webp",
+    "width": 714,
+    "height": 533,
+    "bytes": 132042,
+    "sha256": "186bde0d37b511908c1e8e4548e9679d9dfa8af714e4ef11e0399cc0471e12c0"
+  },
+  {
+    "id": "townhall",
+    "path": "assets/illustrations/townhall.webp",
+    "width": 714,
+    "height": 533,
+    "bytes": 137822,
+    "sha256": "af98f4bac85e0f66abcb9f6acf1508fceca0d979b53f2f948be9de646c0ccc63"
+  },
+  {
+    "id": "police",
+    "path": "assets/illustrations/police.webp",
+    "width": 717,
+    "height": 209,
+    "bytes": 69854,
+    "sha256": "46c3c8215b93cd32577d56c0318e1f3d5b89ad8e61acecd2b7d39d13892f978a"
+  },
+  {
+    "id": "museum",
+    "path": "assets/illustrations/museum.webp",
+    "width": 718,
+    "height": 212,
+    "bytes": 72048,
+    "sha256": "fbef81802d3993a678fa75d330b50e0109a0269290c9ef32068f93b3e361ecf3"
+  },
+  {
+    "id": "eldercare",
+    "path": "assets/illustrations/eldercare.webp",
+    "width": 717,
+    "height": 203,
+    "bytes": 73730,
+    "sha256": "3265508fb0bbb14d7aa63505c40867cec4bc6ab68b4685a9d87b6cef333a6543"
+  },
+  {
+    "id": "powerplant",
+    "path": "assets/illustrations/powerplant.webp",
+    "width": 716,
+    "height": 203,
+    "bytes": 71056,
+    "sha256": "705184af49a647ab3758ef60a671665430786f528386300d07ab7720da2a9e6c"
+  },
+  {
+    "id": "port",
+    "path": "assets/illustrations/port.webp",
+    "width": 717,
+    "height": 225,
+    "bytes": 70128,
+    "sha256": "1dc3d82cf2a1f333bf65ffd8bd395fd2eaebe4d0d76114feab683e255d2d4c70"
+  },
+  {
+    "id": "hotspring",
+    "path": "assets/illustrations/hotspring.webp",
+    "width": 716,
+    "height": 225,
+    "bytes": 77638,
+    "sha256": "c74df9e20805f1e4470b23c80ea6079b17a77dfafd57ac3104b9b7142ac82544"
+  },
+  {
+    "id": "orchard",
+    "path": "assets/illustrations/orchard.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 111274,
+    "sha256": "38dbfc8549e3aec878149bac8be94e2d35733725aa7e1719a95efe72e3c97067"
+  },
+  {
+    "id": "tea",
+    "path": "assets/illustrations/tea.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 210750,
+    "sha256": "f3426d1151ebbe047987aed68f0e7af64faf564eea12e3f049110e1921cf9bf5"
+  },
+  {
+    "id": "broadleaf",
+    "path": "assets/illustrations/broadleaf.webp",
+    "width": 476,
+    "height": 353,
+    "bytes": 81600,
+    "sha256": "5cf1001c02e0334502d16c3811ffc46df323939acd7e7e471d8f7dd7d033581c"
+  },
+  {
+    "id": "conifer",
+    "path": "assets/illustrations/conifer.webp",
+    "width": 473,
+    "height": 353,
+    "bytes": 73890,
+    "sha256": "f6cf99b4a8056e0713dc741627492e201cbb23c50d61fc49dd92020e4264491a"
+  },
+  {
+    "id": "triangulation",
+    "path": "assets/illustrations/triangulation.webp",
+    "width": 473,
+    "height": 355,
+    "bytes": 71848,
+    "sha256": "c60b8af87902dd383ef5c8e66bd46a10da9702839faea68b1e783083ddc5e791"
+  },
+  {
+    "id": "benchmark",
+    "path": "assets/illustrations/benchmark.webp",
+    "width": 476,
+    "height": 355,
+    "bytes": 68596,
+    "sha256": "aa99297d10010b2cb36dcbadf2d6a1f69cff701a225978f516eac40e6fa2e15f"
+  },
+  {
+    "id": "lighthouse",
+    "path": "assets/illustrations/lighthouse.webp",
+    "width": 768,
+    "height": 576,
+    "bytes": 173480,
+    "sha256": "e3e2e25b086f447fc2c990b7ac8f9c6193024246088fd34bcf725e79dc62c307"
+  },
+  {
+    "id": "windmill",
+    "path": "assets/illustrations/windmill.webp",
+    "width": 473,
+    "height": 354,
+    "bytes": 52828,
+    "sha256": "030bec3ac140ade67590a1084fc9f76071151132ccea364fa2be6326c5c497f9"
+  },
+  {
+    "id": "monument",
+    "path": "assets/illustrations/monument.webp",
+    "width": 476,
+    "height": 354,
+    "bytes": 78010,
+    "sha256": "ca224d6e8123e1631d7611f8b81c91a61cd07dae6d5588037c7ba87196ef08ff"
+  },
+  {
+    "id": "castle",
+    "path": "assets/illustrations/castle.webp",
+    "width": 473,
+    "height": 354,
+    "bytes": 74002,
+    "sha256": "c69b357fbab49e446f4424209639b08b9f0daec0f88135e93635fc1ff6b058c1"
+  }
+]

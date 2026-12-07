@@ -1,4 +1,4 @@
-/* 国土地理院『こんなにいっぱい！地図記号』の記号一覧と照合した学習用拡大SVG。公式配布ファイルそのものではない。 */
+/* GSI-based enlarged learning diagrams */
 const SYMBOLS = [
   {
     "id": "school",
@@ -11,7 +11,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/school.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "hospital",
@@ -24,7 +26,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/hospital.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "post",
@@ -37,7 +41,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/post.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "shrine",
@@ -52,7 +58,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/shrine.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "temple",
@@ -67,7 +75,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/temple.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "rice",
@@ -82,7 +92,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/rice.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "field",
@@ -97,7 +109,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/field.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "factory",
@@ -110,7 +124,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": true,
     "art": "assets/illustrations/factory.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 960,
+    "artHeight": 720
   },
   {
     "id": "fire",
@@ -123,7 +139,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/fire.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "koban",
@@ -136,7 +154,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/koban.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "library",
@@ -149,7 +169,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/library.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 714,
+    "artHeight": 533
   },
   {
     "id": "cityhall",
@@ -162,7 +184,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/cityhall.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 714,
+    "artHeight": 533
   },
   {
     "id": "townhall",
@@ -178,7 +202,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/townhall.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 714,
+    "artHeight": 533
   },
   {
     "id": "police",
@@ -191,7 +217,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/police.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 717,
+    "artHeight": 209
   },
   {
     "id": "museum",
@@ -204,7 +232,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/museum.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 718,
+    "artHeight": 212
   },
   {
     "id": "eldercare",
@@ -217,7 +247,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/eldercare.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 717,
+    "artHeight": 203
   },
   {
     "id": "powerplant",
@@ -230,7 +262,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/powerplant.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 716,
+    "artHeight": 203
   },
   {
     "id": "port",
@@ -243,7 +277,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/port.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 717,
+    "artHeight": 225
   },
   {
     "id": "hotspring",
@@ -256,7 +292,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/hotspring.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 716,
+    "artHeight": 225
   },
   {
     "id": "orchard",
@@ -271,7 +309,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/orchard.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "tea",
@@ -286,7 +326,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/tea.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "broadleaf",
@@ -301,7 +343,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/broadleaf.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 476,
+    "artHeight": 353
   },
   {
     "id": "conifer",
@@ -316,7 +360,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/conifer.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 473,
+    "artHeight": 353
   },
   {
     "id": "triangulation",
@@ -331,7 +377,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/triangulation.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 473,
+    "artHeight": 355
   },
   {
     "id": "benchmark",
@@ -346,7 +394,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/benchmark.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 476,
+    "artHeight": 355
   },
   {
     "id": "lighthouse",
@@ -359,7 +409,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/lighthouse.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 768,
+    "artHeight": 576
   },
   {
     "id": "windmill",
@@ -372,7 +424,9 @@ const SYMBOLS = [
     "confuse": [],
     "historical": false,
     "art": "assets/illustrations/windmill.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 473,
+    "artHeight": 354
   },
   {
     "id": "monument",
@@ -387,7 +441,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/monument.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 476,
+    "artHeight": 354
   },
   {
     "id": "castle",
@@ -402,7 +458,9 @@ const SYMBOLS = [
     ],
     "historical": false,
     "art": "assets/illustrations/castle.webp",
-    "artReady": false
+    "artReady": true,
+    "artWidth": 473,
+    "artHeight": 354
   }
 ];
-const COVER_READY = false;
+const COVER_READY = true;
