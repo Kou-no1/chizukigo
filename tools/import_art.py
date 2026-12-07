@@ -72,4 +72,10 @@ for s in data:
 (root / "assets").mkdir(exist_ok=True)
 (root / "assets" / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 file.write_text("/* GSI-based enlarged learning diagrams */\nconst SYMBOLS = "+json.dumps(data,ensure_ascii=False,indent=2)+";\nconst COVER_READY = "+str("cover" in ready).lower()+";\n",encoding="utf-8")
+# Update the worker cache key when the verified image set changes.
+worker = root / "sw.js"
+if worker.is_file():
+    import re
+    asset_hash = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()[:12]
+    worker.write_text(re.sub(r'const CACHE="chizukigo-v[^"]+";', f'const CACHE="chizukigo-v5-20261207-{asset_hash}";', worker.read_text(encoding="utf-8")), encoding="utf-8")
 print("Cover:", "cover" in ready, "illustrations:", sum(s["artReady"] for s in data), "/", len(data))

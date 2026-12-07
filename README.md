@@ -27,3 +27,10 @@
 - 表紙＋図鑑全29題材のWebP素材を作成。個別原画12点、4:3相当の切り出し7点、横長暫定素材10点。画像バイナリは未登録。
 - `python tools/import_pack.py chizukigo_all29_assets.zip --verify-only` でZIPを解凍せず検証。問題なければ `python tools/import_pack.py chizukigo_all29_assets.zip` で登録（Pillowが必要）。
 - 登録後に `node --test tests/symbols.test.cjs` を実行。実ファイルから採用フラグと画像寸法が設定される。既存のSVGと学習記録は維持する。
+
+## Phase 5：授業活用
+- 授業・家庭学習メニュー：検定（各レベル全記号、80%以上合格）、テスト（5/10/全問）、提出前の正誤非表示・前の問題への移動。認定証はアプリ内の記録。別キー chizukigo.classroom.v1 に保存。
+- 比較学習7組、端末の日本語音声による任意読み上げ（音声の有無は端末に依存）。
+- プリント3種：名前記入・記号描画・図鑑。A4、解答別ページ、印刷画面からPDF保存。
+- PWA：manifestとService Worker。HTTPSまたはlocalhostで初回のオンライン読み込み後に利用。画像は実ファイル登録後にキャッシュ対象となる。iOS/Androidのインストールは実機未検証。
+- 自動テスト: `node --test tests/*.test.cjs`。全29素材は外部ZIPのままで、実画像登録および暫定17点の個別高精細化は未完了。
