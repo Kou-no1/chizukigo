@@ -13,12 +13,13 @@ test("asset dimensions reflect actual WebP headers when registered",()=>{
     assert.equal(map.get(s.id)?.path,s.art);
   }
 });
-test("Phase 4 status tracks each original symbol exactly once",()=>{
+test("Asset status tracks each original symbol exactly once",()=>{
   const status=JSON.parse(fs.readFileSync("docs/asset-status.json","utf8"));
-  const planned=[...status.individual,...status.panoramaPreview,...status.pending];
+  const planned=[...status.individual,...status.gridCrop,...status.panoramaPreview,...status.pending];
   assert.equal(new Set(planned).size,29);
   assert.deepEqual([...planned].sort(),Array.from(data,s=>s.id).sort());
-  assert.equal(status.individual.length,10);
+  assert.equal(status.individual.length,12);
   assert.equal(status.panoramaPreview.length,10);
-  assert.equal(status.pending.length,9);
+  assert.equal(status.gridCrop.length,7);
+  assert.equal(status.pending.length,0);
 });

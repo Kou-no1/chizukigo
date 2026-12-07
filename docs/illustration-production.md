@@ -1,6 +1,6 @@
 # GPT Images イラスト制作台帳
 
-状態: 個別原画10点・横長暫定素材10点・未生成9点。表紙原画も生成済み。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
+状態: 個別原画12点・4:3相当の素材シート切り出し7点・横長暫定素材10点。全29題材の外部素材パック作成済み。表紙原画も生成済み。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
 
 ## 共通プロンプト
 小学校社会科の地図記号図鑑用の上質な絵本イラスト。日本の風景・建物。淡い水彩と細い色鉛筆の質感、明快なシルエット、自然な日光、落ち着いた青・クリーム・レンガ色、背景は簡潔。横4:3、余白を十分に確保。文字、数字、ロゴ、地図記号、透かし、枠線は一切入れない。対象物は明確で、隣接する別の記号と混同しない。
@@ -27,15 +27,15 @@
 | port | 港湾と大型船のいかり | assets/illustrations/port.webp | 横長暫定素材・未登録 |
 | hotspring | 温泉の湯と湯けむり | assets/illustrations/hotspring.webp | 横長暫定素材・未登録 |
 | orchard | リンゴと梨の果樹園 | assets/illustrations/orchard.webp | 個別原画完成・未登録 |
-| tea | 茶畑とお茶の実 | assets/illustrations/tea.webp | 未生成 |
-| broadleaf | 広葉樹とその影 | assets/illustrations/broadleaf.webp | 未生成 |
-| conifer | 針葉樹とその影 | assets/illustrations/conifer.webp | 未生成 |
-| triangulation | 山の三角点の標石 | assets/illustrations/triangulation.webp | 未生成 |
-| benchmark | 水準点の標石 | assets/illustrations/benchmark.webp | 未生成 |
-| lighthouse | 海辺の灯台 | assets/illustrations/lighthouse.webp | 未生成 |
-| windmill | 風力発電の風車 | assets/illustrations/windmill.webp | 未生成 |
-| monument | 石の記念碑 | assets/illustrations/monument.webp | 未生成 |
-| castle | 城跡の石垣 | assets/illustrations/castle.webp | 未生成 |
+| tea | 茶畑とお茶の実 | assets/illustrations/tea.webp | 個別原画完成・未登録 |
+| broadleaf | 広葉樹とその影 | assets/illustrations/broadleaf.webp | 4:3相当の切り出し素材・未登録 |
+| conifer | 針葉樹とその影 | assets/illustrations/conifer.webp | 4:3相当の切り出し素材・未登録 |
+| triangulation | 山の三角点の標石 | assets/illustrations/triangulation.webp | 4:3相当の切り出し素材・未登録 |
+| benchmark | 水準点の標石 | assets/illustrations/benchmark.webp | 4:3相当の切り出し素材・未登録 |
+| lighthouse | 海辺の灯台 | assets/illustrations/lighthouse.webp | 個別原画完成・未登録 |
+| windmill | 風力発電の風車 | assets/illustrations/windmill.webp | 4:3相当の切り出し素材・未登録 |
+| monument | 石の記念碑 | assets/illustrations/monument.webp | 4:3相当の切り出し素材・未登録 |
+| castle | 城跡の石垣 | assets/illustrations/castle.webp | 4:3相当の切り出し素材・未登録 |
 
 ## 採用手順
 - GPT Imagesで1題材ずつ生成し、形状と題材を目視確認する。誤り・重複・文字混入は不採用。
@@ -59,3 +59,9 @@
 - 生成物を外部素材パックで管理。残り9点は tea, broadleaf, conifer, triangulation, benchmark, lighthouse, windmill, monument, castle。生成結果がUI紹介ポスターだったため採用しない。ポスター内の完了・公開表示は実際のリポジトリ状態ではない。
 - 横長素材は暫定扱い。将来は同じIDを横4:3の個別原画へ交換する。画像ファイル未登録のため公開・採用フラグは変更しない。
 - 機械検証と題材の目視検品を分ける。施設の外観・規模は一例である。
+
+## Phase 4 続き（全題材の外部素材準備）
+- 茶畑と灯台を個別原画で生成。広葉樹林、針葉樹林、三角点、水準点、風車、記念碑、城跡は4:3相当の素材シートから切り出した。既存20点と表紙のハッシュを維持。
+- 全29題材と表紙（計30 WebP）の復号、寸法、SHA-256、IDの一意性を確認した外部素材ZIPを作成。GitHubの画像実ファイルは未登録。
+- ZIPを `python tools/import_pack.py <素材ZIP>` で直接取り込めるようにした。`--verify-only` は検査だけを行う。地図記号のSVG、学習IDと学習記録は変更しない。
+- 既存10点の横長素材および7点のシート切り出しは個別原画への交換候補。全30ファイルの実際のリポジトリ登録と実ブラウザ確認は別途必要。

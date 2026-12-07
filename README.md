@@ -3,7 +3,7 @@
 - 既存の29 IDを維持。現行の28種類と歴史的な工場記号を分けた。
 - 図鑑、レベル・出題方向・問題数を選択するクイズ、誤答復習、練習用地図、地理院地図へのリンク、白黒モード。
 - 学習記録は端末内 localStorage の chizukigo.progress.v2 に保存する。外部送信なし。
-- 記号は公開資料と照合して描き直した拡大略図（原図の寸法・細部を完全再現したものではない）。GPT Imagesの施設イラストは未生成。制作台帳参照。
+- 記号は公開資料と照合して描き直した拡大略図（原図の寸法・細部を完全再現したものではない）。GPT Imagesの施設・風景イラストは外部素材パックを準備済み。制作台帳参照。
 - ローカル確認: リポジトリのindex.htmlをブラウザで開く。自動テスト: node --test tests/symbols.test.cjs。
 
 ## Phase 2
@@ -22,3 +22,8 @@
 - 図鑑・解説で実画像の幅高さに応じて表示し、横長素材の構図を切り落とさない。インポート時に幅・高さを記録する。
 - 画像バイナリはリポジトリ未登録。SVGのフォールバックと学習記録を維持する。
 - 進捗のID別内訳は `docs/asset-status.json` を参照。ZIPを展開して `python tools/import_art.py <展開先>` で登録する。
+
+## Phase 4 続き：全29題材の外部素材パック
+- 表紙＋図鑑全29題材のWebP素材を作成。個別原画12点、4:3相当の切り出し7点、横長暫定素材10点。画像バイナリは未登録。
+- `python tools/import_pack.py chizukigo_all29_assets.zip --verify-only` でZIPを解凍せず検証。問題なければ `python tools/import_pack.py chizukigo_all29_assets.zip` で登録（Pillowが必要）。
+- 登録後に `node --test tests/symbols.test.cjs` を実行。実ファイルから採用フラグと画像寸法が設定される。既存のSVGと学習記録は維持する。
