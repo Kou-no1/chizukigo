@@ -12,6 +12,7 @@ const choice=(a,v,t,on,sub="")=>button(a,v,`<strong>${t}</strong>${sub?`<small>$
 const head=(title,sub="")=>`<div class="page-head classroom-head">${button("menu","","← 授業メニュー","back")}<h1 tabindex="-1">${title}</h1>${sub?`<p>${sub}</p>`:""}</div>`;
 const date=()=>{const d=now();return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
 function canLeave(){return page!=="exam"||!exam||exam.done||confirmLeave();}
+function leave(){if(!canLeave())return false;page="menu";exam=null;stopSpeech();return true;}
 function open(p){stopSpeech();if(!canLeave())return false;page=["menu","exam-setup","compare","print-setup","records"].includes(p)?p:"menu";if(p==="exam-setup"){kind="cert";lv="1";}return true;}
 function begin(){
  const p=pool(lv),n=kind==="cert"||count==="all"?p.length:Math.min(+count,p.length);
@@ -63,5 +64,5 @@ function act(a,v){
  if(a==="print"&&["sheet","certificate"].includes(page)){print();return false;}
  return false;
 }
-return {render,act,open,canLeave,getPage:()=>page,getState:()=>({page,exam:exam?JSON.parse(JSON.stringify(exam)):null,sheet:sheet.map(x=>x.id),saved:JSON.parse(JSON.stringify(saved))})};
+return {render,act,open,canLeave,leave,getPage:()=>page,getState:()=>({page,exam:exam?JSON.parse(JSON.stringify(exam)):null,sheet:sheet.map(x=>x.id),saved:JSON.parse(JSON.stringify(saved))})};
 }
