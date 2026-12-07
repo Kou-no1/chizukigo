@@ -54,3 +54,13 @@ function formatMapRaceTime(cs){
   const t=Math.max(0,Math.floor(Number(cs)||0)),minutes=Math.floor(t/6000),seconds=Math.floor(t/100)%60,hundredths=t%100;
   return `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}.${String(hundredths).padStart(2,"0")}`;
 }
+
+function mapRaceTrend(history){
+  const points=Array.isArray(history)?history.filter(x=>x&&Number.isSafeInteger(x.cs)&&x.cs>=0).slice(0,10).reverse():[];
+  if(!points.length)return null;
+  const min=Math.min(...points.map(p=>p.cs)),max=Math.max(...points.map(p=>p.cs));
+  const padding=Math.max(100,Math.ceil((max-min)*.12));
+  const lo=Math.max(0,min-padding),hi=Math.max(lo+100,max+padding);
+  const x=i=>points.length===1?195:82+i*242/(points.length-1),y=cs=>24+(cs-lo)/(hi-lo)*104;
+  return {points:points.map((p,i)=>({...p,x:x(i),y:y(p.cs)})),lo,hi,delta:points[0].cs-points[points.length-1].cs};
+}
