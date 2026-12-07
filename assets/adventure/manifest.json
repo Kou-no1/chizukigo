@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "coast",
+    "path": "assets/adventure/coast.webp",
+    "width": 723,
+    "height": 542,
+    "bytes": 190468,
+    "sha256": "89054c41e3a41e0a03d062ad4032fc012cdb137034a1d6f9428c6ae8f79487a5",
+    "source": "GPT Images; 2x2 landscape sheet; quadrant crop"
+  },
+  {
+    "id": "fields",
+    "path": "assets/adventure/fields.webp",
+    "width": 723,
+    "height": 542,
+    "bytes": 201722,
+    "sha256": "4b4a19062495cd4f37247e07d2145cd2732398be06cc2a3e078450090e778b46",
+    "source": "GPT Images; 2x2 landscape sheet; quadrant crop"
+  },
+  {
+    "id": "hill",
+    "path": "assets/adventure/hill.webp",
+    "width": 723,
+    "height": 542,
+    "bytes": 215902,
+    "sha256": "6661c7d460a634ee0d369345bbe70a863923b16ed8b1c748e65fd8196bc9ae77",
+    "source": "GPT Images; 2x2 landscape sheet; quadrant crop"
+  },
+  {
+    "id": "town",
+    "path": "assets/adventure/town.webp",
+    "width": 723,
+    "height": 542,
+    "bytes": 193284,
+    "sha256": "d2b1ecea082d7a52aca6509bf27118fd71013a15bc4996c3bac2c15a9b5f17db",
+    "source": "GPT Images; 2x2 landscape sheet; quadrant crop"
+  }
+]

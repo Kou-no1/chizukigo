@@ -1,6 +1,11 @@
 {
-  "status": "pack_prepared_not_registered",
-  "registered": [],
+  "status": "registered",
+  "registered": [
+    "coast",
+    "fields",
+    "hill",
+    "town"
+  ],
   "pack": "chizukigo_adventure_art.zip",
   "packSha256": "cc3a66effe973c4eeae5443dbf15595f0adeac6c4119bf182d1c440487ae65d4",
   "approvedPackIds": [
@@ -10,18 +15,18 @@
     "coast"
   ],
   "pending": [
-    "world",
-    "owl",
+    "badge-all",
+    "badge-first",
+    "badge-large",
+    "badge-perfect",
+    "badge-race",
+    "badge-story",
+    "badge-ten",
+    "badge-treasure",
     "chest-closed",
     "chest-open",
-    "badge-first",
-    "badge-ten",
-    "badge-all",
-    "badge-race",
-    "badge-perfect",
-    "badge-large",
-    "badge-treasure",
-    "badge-story"
+    "owl",
+    "world"
   ],
   "notes": "Four GPT Images landscapes cropped from a 2x2 source, 723x542 each. Other outputs included text/UI and were rejected; existing SVGs remain until clean original assets are supplied."
 }
