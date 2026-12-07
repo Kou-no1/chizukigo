@@ -1,0 +1,56 @@
+function createMapRace({symbols,shuffle,clock,wallClock,storage}){
+  const pool=symbols.filter(s=>!s.historical), total=pool.length;
+  const key="chizukigo.map-race.v1";
+  const signature=pool.map(s=>s.id).sort().join(",");
+  const validRecord=x=>!!x&&x.total===total&&Number.isSafeInteger(x.cs)&&x.cs>=0&&Number.isSafeInteger(x.misses)&&x.misses>=0&&x.misses<=total*4&&Number.isFinite(x.date)&&x.date>=0&&x.date<=8640000000000000;
+  const clean=x=>({cs:x.cs,misses:x.misses,date:x.date,total:x.total});
+  const faster=(a,b)=>!b||a.cs<b.cs||(a.cs===b.cs&&a.misses<b.misses);
+  let best=null,history=[],run=null,result=null,persisted=true;
+  try{
+    const stored=JSON.parse(storage.getItem(key));
+    if(stored&&stored.signature===signature){
+      if(validRecord(stored.best))best=clean(stored.best);
+      history=Array.isArray(stored.history)?stored.history.filter(validRecord).slice(0,10).map(clean):[];
+      for(const h of history)if(faster(h,best))best=clean(h);
+    }
+  }catch{}
+  function persist(){try{storage.setItem(key,JSON.stringify({signature,best,history}));persisted=true;}catch{persisted=false;}}
+  function start(){
+    if(run||total<5)return false;
+    const order=shuffle(pool);
+    const questions=order.map(target=>({target,options:shuffle([target,...shuffle(pool.filter(s=>s.id!==target.id)).slice(0,4)])}));
+    run={questions,index:0,misses:0,wrong:[],started:clock(),last:"start"};result=null;return true;
+  }
+  function elapsed(){return run?Math.max(0,Math.floor((clock()-run.started)/10)):result?.cs??0;}
+  function pick(value){
+    if(!run||typeof value!=="string")return {kind:"ignored"};
+    const q=run.questions[run.index];
+    const [round,id,...rest]=value.split(":");
+    if(rest.length||round!==String(run.index)||!q.options.some(s=>s.id===id)||run.wrong.includes(id))return {kind:"ignored"};
+    if(id!==q.target.id){run.wrong.push(id);run.misses++;run.last="wrong";return {kind:"wrong"};}
+    const firstTry=run.wrong.length===0;
+    const target=q.target;
+    if(run.index===total-1){
+      const rec={cs:elapsed(),misses:run.misses,date:wallClock(),total};
+      const previousBest=best?clean(best):null;
+      const newBest=faster(rec,best);
+      if(newBest)best=clean(rec);
+      history=[clean(rec),...history].slice(0,10);
+      result={...rec,newBest,previousBest};
+      run=null;persist();return {kind:"finished",target,firstTry};
+    }
+    run.index++;run.wrong=[];run.last="correct";
+    return {kind:"correct",target,firstTry};
+  }
+  function abandon(){if(!run)return false;run=null;result=null;return true;}
+  function snapshot(){
+    const q=run?.questions[run.index];
+    return {total,running:!!run,index:run?.index??0,completed:run?.index??(result?total:0),target:q?.target??null,options:q?q.options.slice():[],wrong:run?run.wrong.slice():[],misses:run?.misses??result?.misses??0,last:run?.last??"",cs:elapsed(),best:best?clean(best):null,history:history.map(clean),result:result?{...result,previousBest:result.previousBest?clean(result.previousBest):null}:null,persisted};
+  }
+  return {start,pick,abandon,elapsed,snapshot,isRunning:()=>!!run};
+}
+
+function formatMapRaceTime(cs){
+  const t=Math.max(0,Math.floor(Number(cs)||0)),minutes=Math.floor(t/6000),seconds=Math.floor(t/100)%60,hundredths=t%100;
+  return `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}.${String(hundredths).padStart(2,"0")}`;
+}
