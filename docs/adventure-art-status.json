@@ -1,18 +1,26 @@
 {
-  "status": "registered",
+  "status": "pack_prepared_not_registered",
   "registered": [
     "coast",
     "fields",
     "hill",
     "town"
   ],
-  "pack": "chizukigo_adventure_art.zip",
-  "packSha256": "cc3a66effe973c4eeae5443dbf15595f0adeac6c4119bf182d1c440487ae65d4",
+  "pack": "chizukigo_adventure_art_v15.zip",
+  "packSha256": "edf184d7b4916dd717778b3226d41992b5ee6f72e3564ec263715699a946f549",
   "approvedPackIds": [
-    "town",
-    "fields",
-    "hill",
-    "coast"
+    "owl",
+    "world",
+    "chest-closed",
+    "chest-open",
+    "badge-first",
+    "badge-ten",
+    "badge-all",
+    "badge-race",
+    "badge-perfect",
+    "badge-large",
+    "badge-treasure",
+    "badge-story"
   ],
   "pending": [
     "badge-all",
@@ -28,5 +36,11 @@
     "owl",
     "world"
   ],
-  "notes": "Four GPT Images landscapes cropped from a 2x2 source, 723x542 each. Other outputs included text/UI and were rejected; existing SVGs remain until clean original assets are supplied."
+  "notes": "Existing four stage landscapes preserved. New owl and chest frames use GPT Images cutouts; world is a text-free landscape crop. Eight 134px badge faces isolated from labeled concept artwork, with captions removed; no baked UI or status labels are used.",
+  "previousStageHashes": {
+    "coast": "89054c41e3a41e0a03d062ad4032fc012cdb137034a1d6f9428c6ae8f79487a5",
+    "fields": "4b4a19062495cd4f37247e07d2145cd2732398be06cc2a3e078450090e778b46",
+    "hill": "6661c7d460a634ee0d369345bbe70a863923b16ed8b1c748e65fd8196bc9ae77",
+    "town": "d2b1ecea082d7a52aca6509bf27118fd71013a15bc4996c3bac2c15a9b5f17db"
+  }
 }
