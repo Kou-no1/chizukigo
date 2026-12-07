@@ -18,8 +18,10 @@ test("Asset status tracks each original symbol exactly once",()=>{
   const planned=[...status.individual,...status.gridCrop,...status.panoramaPreview,...status.pending];
   assert.equal(new Set(planned).size,29);
   assert.deepEqual([...planned].sort(),Array.from(data,s=>s.id).sort());
-  assert.equal(status.individual.length,12);
-  assert.equal(status.panoramaPreview.length,10);
-  assert.equal(status.gridCrop.length,7);
+  assert.equal(status.individual.length,13);
+  assert.equal(status.panoramaPreview.length,6);
+  assert.equal(status.gridCrop.length,10);
   assert.equal(status.pending.length,0);
 });
+
+test("all current records have normalized enlarged symbols",()=>{assert.equal(data.filter(s=>!s.historical).length,28);for(const s of data){assert.ok(s.svg.includes("<"));assert.ok(!/https?:|<script|onload=/.test(s.svg));}});

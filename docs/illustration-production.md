@@ -1,6 +1,6 @@
 # GPT Images イラスト制作台帳
 
-状態: 個別原画12点・4:3相当の素材シート切り出し7点・横長暫定素材10点。全29題材の外部素材パック作成済み。表紙原画も生成済み。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
+状態: 個別原画13点・4:3相当の素材シート切り出し10点・横長暫定素材6点。全29題材＋表紙の外部素材パック検証済み。実ファイル登録待ち。
 
 ## 共通プロンプト
 小学校社会科の地図記号図鑑用の上質な絵本イラスト。日本の風景・建物。淡い水彩と細い色鉛筆の質感、明快なシルエット、自然な日光、落ち着いた青・クリーム・レンガ色、背景は簡潔。横4:3、余白を十分に確保。文字、数字、ロゴ、地図記号、透かし、枠線は一切入れない。対象物は明確で、隣接する別の記号と混同しない。
@@ -14,12 +14,12 @@
 | temple | 日本の寺院の本堂 | assets/illustrations/temple.webp | 個別原画完成・未登録 |
 | rice | 水田と稲の切り株 | assets/illustrations/rice.webp | 個別原画完成・未登録 |
 | field | 畑と二葉の苗 | assets/illustrations/field.webp | 個別原画完成・未登録 |
-| factory | 工場の機械と歯車 | assets/illustrations/factory.webp | 横長暫定素材・未登録 |
+| factory | 工場の機械と歯車 | assets/illustrations/factory.webp | 個別原画完成・未登録 |
 | fire | 消防署と消防車、昔のさすまた | assets/illustrations/fire.webp | 個別原画完成・未登録 |
 | koban | 町の交番 | assets/illustrations/koban.webp | 個別原画完成・未登録 |
-| library | 図書館と開いた本 | assets/illustrations/library.webp | 横長暫定素材・未登録 |
-| cityhall | 日本の市役所 | assets/illustrations/cityhall.webp | 横長暫定素材・未登録 |
-| townhall | 小さな町の役場 | assets/illustrations/townhall.webp | 横長暫定素材・未登録 |
+| library | 図書館と開いた本 | assets/illustrations/library.webp | 4:3相当の切り出し素材・未登録 |
+| cityhall | 日本の市役所 | assets/illustrations/cityhall.webp | 4:3相当の切り出し素材・未登録 |
+| townhall | 小さな町の役場 | assets/illustrations/townhall.webp | 4:3相当の切り出し素材・未登録 |
 | police | 日本の警察署 | assets/illustrations/police.webp | 横長暫定素材・未登録 |
 | museum | 博物館の建物 | assets/illustrations/museum.webp | 横長暫定素材・未登録 |
 | eldercare | 老人ホームの建物と杖 | assets/illustrations/eldercare.webp | 横長暫定素材・未登録 |
@@ -65,3 +65,9 @@
 - 全29題材と表紙（計30 WebP）の復号、寸法、SHA-256、IDの一意性を確認した外部素材ZIPを作成。GitHubの画像実ファイルは未登録。
 - ZIPを `python tools/import_pack.py <素材ZIP>` で直接取り込めるようにした。`--verify-only` は検査だけを行う。地図記号のSVG、学習IDと学習記録は変更しない。
 - 既存10点の横長素材および7点のシート切り出しは個別原画への交換候補。全30ファイルの実際のリポジトリ登録と実ブラウザ確認は別途必要。
+
+## Phase 6（公開準備）
+- 工場を960×720個別原画へ、図書館・市役所・町村役場を714×533切り出し素材へ置換。前回のその他26画像（表紙含む）のハッシュを維持。
+- 個別13点、4:3切り出し10点、横長暫定6点。素材ZIP名: chizukigo_release_candidate_assets.zip。SHA-256: 819df70c0f45ed26ffeda6014cd9ea03e95e71ab5c60106ddada92d3febadaca。
+- 国土地理院のパンフレット第2ページの現行記号一覧を視覚照合。現行28題材の線・外枠・由来を確認し、SVGを調整。工場は歴史的記号として区別。学習用拡大略図であり公式原図そのものではない。
+- ZIPを刷新ブランチのルートへアップロードすると、専用Actionsが検証・登録・テストを実行する設計。画像未転送のため本番未公開。未確認の生成ポスターは採用しない。

@@ -1,5 +1,5 @@
 {
-  "phase": 4,
+  "phase": 6,
   "cover": "generated_not_in_repository",
   "individual": [
     "school",
@@ -13,7 +13,8 @@
     "post",
     "hospital",
     "tea",
-    "lighthouse"
+    "lighthouse",
+    "factory"
   ],
   "gridCrop": [
     "broadleaf",
@@ -22,13 +23,12 @@
     "benchmark",
     "windmill",
     "monument",
-    "castle"
-  ],
-  "panoramaPreview": [
-    "factory",
+    "castle",
     "library",
     "cityhall",
-    "townhall",
+    "townhall"
+  ],
+  "panoramaPreview": [
     "police",
     "museum",
     "eldercare",
@@ -37,5 +37,8 @@
     "hotspring"
   ],
   "pending": [],
-  "notes": "All 29 subjects plus cover are represented in a verified external WebP asset ZIP. Twelve full-frame individual originals, seven approximately 4:3 sheet crops, ten provisional panoramic crops. Binary assets not yet registered in the repository; artReady remains false until the importer verifies actual WebP files."
+  "notes": "13 individual originals, 10 approximately 4:3 sheet crops, 6 provisional panoramas. Cover and 29 images verified externally, not yet registered. Import workflow validates exact ZIP and tests on redesign branch only.",
+  "registeredCount": 0,
+  "pack": "chizukigo_release_candidate_assets.zip",
+  "packSha256": "819df70c0f45ed26ffeda6014cd9ea03e95e71ab5c60106ddada92d3febadaca"
 }

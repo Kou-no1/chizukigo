@@ -34,3 +34,9 @@
 - プリント3種：名前記入・記号描画・図鑑。A4、解答別ページ、印刷画面からPDF保存。
 - PWA：manifestとService Worker。HTTPSまたはlocalhostで初回のオンライン読み込み後に利用。画像は実ファイル登録後にキャッシュ対象となる。iOS/Androidのインストールは実機未検証。
 - 自動テスト: `node --test tests/*.test.cjs`。全29素材は外部ZIPのままで、実画像登録および暫定17点の個別高精細化は未完了。
+
+## Phase 6：公開前検証・画像登録
+1. 外部ZIP `chizukigo_release_candidate_assets.zip` を **redesign/map-symbol-explorer ブランチのルート**にアップロードしてコミットする。ZIPのSHA-256は制作台帳を参照。
+2. GitHub Actions「Import approved illustration pack」が起動する設計。検証後に全30画像の登録・採用フラグ・キャッシュ更新・単体テスト・実Chromiumの3画面サイズでの検証を行い、成功時だけ画像を刷新ブランチにコミットする。失敗時は自動コミットしない。Actionsの書き込み権限が必要。mainは変更しない。
+3. Actionsが実行できない場合、ローカルで `python tools/import_pack.py chizukigo_release_candidate_assets.zip` → `node tests/release-check.cjs` → `node --test tests/*.test.cjs`。実ブラウザは `npm install --no-save --package-lock=false playwright@1.56.1`、`npx playwright install chromium`、`node tests/browser-smoke.cjs`。
+4. 画像登録・原図・動作確認の結果を確認してからPRをマージ。実機iOS/Androidは別途確認。横長暫定6点とシート切り出し10点は必要に応じて個別原画へ交換可能。
