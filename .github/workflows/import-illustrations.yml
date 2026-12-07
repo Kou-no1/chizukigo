@@ -1,0 +1,56 @@
+name: Import approved illustration pack
+on:
+  push:
+    branches: ["redesign/map-symbol-explorer"]
+    paths: ["chizukigo_release_candidate_assets.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chizukigo-approved-art-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/redesign/map-symbol-explorer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify exact approved ZIP
+        run: |
+          test -f chizukigo_release_candidate_assets.zip
+          echo "819df70c0f45ed26ffeda6014cd9ea03e95e71ab5c60106ddada92d3febadaca  chizukigo_release_candidate_assets.zip" | sha256sum -c -
+          python -m pip install "Pillow>=10,<13"
+          python tools/import_pack.py chizukigo_release_candidate_assets.zip --verify-only
+      - name: Import, validate all 30 images, and test
+        run: |
+          python tools/import_pack.py chizukigo_release_candidate_assets.zip
+          node tests/release-check.cjs
+          node --test tests/*.test.cjs
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/browser-smoke.cjs
+      - name: Commit verified assets on the draft branch
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("docs/asset-status.json")
+          s = json.loads(p.read_text())
+          s["cover"] = "registered"
+          s["registeredCount"] = 29
+          s["notes"] = "All 29 subjects and cover imported and verified. 13 individual originals, 10 approximately 4:3 sheet crops, 6 provisional panoramic crops."
+          p.write_text(json.dumps(s, ensure_ascii=False, indent=2) + "\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cover.webp assets/illustrations assets/manifest.json symbols.js sw.js docs/asset-status.json
+          git rm chizukigo_release_candidate_assets.zip
+          git commit -m "Register verified illustration pack (30 WebP images)"
+          git push origin HEAD:refs/heads/redesign/map-symbol-explorer

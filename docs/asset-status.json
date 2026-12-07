@@ -1,0 +1,44 @@
+{
+  "phase": 6,
+  "cover": "registered",
+  "individual": [
+    "school",
+    "koban",
+    "orchard",
+    "field",
+    "rice",
+    "fire",
+    "shrine",
+    "temple",
+    "post",
+    "hospital",
+    "tea",
+    "lighthouse",
+    "factory"
+  ],
+  "gridCrop": [
+    "broadleaf",
+    "conifer",
+    "triangulation",
+    "benchmark",
+    "windmill",
+    "monument",
+    "castle",
+    "library",
+    "cityhall",
+    "townhall"
+  ],
+  "panoramaPreview": [
+    "police",
+    "museum",
+    "eldercare",
+    "powerplant",
+    "port",
+    "hotspring"
+  ],
+  "pending": [],
+  "notes": "All 29 subjects and cover imported and verified. 13 individual originals, 10 approximately 4:3 sheet crops, 6 provisional panoramic crops.",
+  "registeredCount": 29,
+  "pack": "chizukigo_release_candidate_assets.zip",
+  "packSha256": "819df70c0f45ed26ffeda6014cd9ea03e95e71ab5c60106ddada92d3febadaca"
+}

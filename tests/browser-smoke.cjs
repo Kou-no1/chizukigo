@@ -1,0 +1,30 @@
+// Real Chromium smoke checks. Run via npm install --no-save --package-lock=false playwright
+// then npx playwright install chromium && node tests/browser-smoke.cjs
+const { chromium }=require("playwright"),assert=require("node:assert/strict"),http=require("node:http"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const ROOT=path.resolve(__dirname,"..");
+const data=vm.runInNewContext(fs.readFileSync(path.join(ROOT,"symbols.js"),"utf8")+"\nSYMBOLS");
+const hasArt=data.every(s=>s.artReady);
+const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".json":"application/json",".webmanifest":"application/manifest+json"};
+const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://localhost"),p=path.resolve(ROOT,"."+decodeURIComponent(u.pathname)+(u.pathname.endsWith("/")?"index.html":""));if(!p.startsWith(ROOT+path.sep))throw Error("not allowed");const b=fs.readFileSync(p);res.writeHead(200,{"Content-Type":types[path.extname(p)]||"application/octet-stream","Cache-Control":"no-cache"});res.end(b);}catch{res.writeHead(404);res.end("Not found");}});
+(async()=>{await new Promise(r=>server.listen(0,"127.0.0.1",r));const url="http://127.0.0.1:"+server.address().port+"/";let browser;try{
+ browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+ for(const [width,height] of [[375,667],[768,1024],[1366,768]]){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("dialog",d=>d.accept());
+  const click=async(a,v)=>page.locator('[data-action="'+a+'"]'+(v===undefined?"":'[data-value="'+v+'"]')).first().click();
+  const check=async()=>{const dims=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dims.scroll<=dims.client+2,JSON.stringify({width,...dims}));assert.equal(errors.length,0,errors.join("\n"));};
+  await page.goto(url);await page.locator('h1').waitFor();await check();
+  await click("book");await page.locator(".book-card").first().waitFor();assert.equal(await page.locator(".book-card").count(),28);await check();
+  if(hasArt){const thumbs=page.locator(".book-thumb");assert.equal(await thumbs.count(),28);for(const el of await thumbs.all()){await el.scrollIntoViewIfNeeded();await el.evaluate(im=>im.decode());}}
+  await click("detail","school");if(hasArt)await page.locator(".detail-art").evaluate(im=>im.decode());await check();await click("home");
+  await click("setup");await click("count","5");await click("start");for(let i=0;i<5;i++){await click("answer");await page.locator(".feedback").waitFor();await click("next");}await page.locator(".result").waitFor();await check();await click("home");
+  await click("town");await click("town-cell","0");assert.equal(await page.locator(".town-cell.occupied").count(),1);await click("town-undo");assert.equal(await page.locator(".town-cell.occupied").count(),0);await check();await click("home");
+  await click("classroom");await click("class-open","exam-setup");await click("class-kind","test");await click("class-count","5");await click("class-start");for(let i=0;i<5;i++){await click("class-pick");assert.equal(await page.locator(".feedback,.correct,.wrong").count(),0);await click("class-next");}await page.locator(".exam-result").waitFor();await check();await click("class-menu");
+  await click("class-open","compare");await click("class-pair","4");assert.ok((await page.locator(".compare-grid").innerText()).includes("針葉樹林"));await check();await click("class-menu");
+  await click("class-open","print-setup");await click("class-print-level","all");await click("class-print-count","all");await click("class-make-sheet");assert.equal(await page.locator(".worksheet").count(),6);await check();
+  if(width===1366){const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});assert.ok(pdf.subarray(0,5).toString()==="%PDF-");}
+  await click("home");
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+  await context.setOffline(true);await page.reload({waitUntil:"load"});await page.locator("h1").waitFor();await click("book");if(hasArt){await page.locator(".book-thumb").first().evaluate(im=>im.decode());}await check();await context.close();
+  console.log("Passed Chromium viewport",width,height,"offline navigation");
+ }
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
