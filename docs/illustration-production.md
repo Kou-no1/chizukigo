@@ -1,32 +1,32 @@
 # GPT Images イラスト制作台帳
 
-状態: 未生成（全29点）。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
+状態: 個別原画10点・横長暫定素材10点・未生成9点。表紙原画も生成済み。このブランチでは記号本体は国土地理院の資料を照合したSVG略図とし、イラストの採用フラグ artReady は全て false。架空の画像URLや生成済み表示は使用しない。
 
 ## 共通プロンプト
 小学校社会科の地図記号図鑑用の上質な絵本イラスト。日本の風景・建物。淡い水彩と細い色鉛筆の質感、明快なシルエット、自然な日光、落ち着いた青・クリーム・レンガ色、背景は簡潔。横4:3、余白を十分に確保。文字、数字、ロゴ、地図記号、透かし、枠線は一切入れない。対象物は明確で、隣接する別の記号と混同しない。
 
 | ID | 題材 | 保存先 | 状態 |
 |---|---|---|---|
-| school | 日本の小学校、校舎と校庭 | assets/illustrations/school.webp | 未生成 |
-| hospital | 日本の救急病院の建物と救急車 | assets/illustrations/hospital.webp | 未生成 |
-| post | 日本の郵便局と郵便ポスト | assets/illustrations/post.webp | 未生成 |
-| shrine | 神社の鳥居と参道 | assets/illustrations/shrine.webp | 未生成 |
-| temple | 日本の寺院の本堂 | assets/illustrations/temple.webp | 未生成 |
-| rice | 水田と稲の切り株 | assets/illustrations/rice.webp | 未生成 |
-| field | 畑と二葉の苗 | assets/illustrations/field.webp | 未生成 |
-| factory | 工場の機械と歯車 | assets/illustrations/factory.webp | 未生成 |
-| fire | 消防署と消防車、昔のさすまた | assets/illustrations/fire.webp | 未生成 |
-| koban | 町の交番 | assets/illustrations/koban.webp | 未生成 |
-| library | 図書館と開いた本 | assets/illustrations/library.webp | 未生成 |
-| cityhall | 日本の市役所 | assets/illustrations/cityhall.webp | 未生成 |
-| townhall | 小さな町の役場 | assets/illustrations/townhall.webp | 未生成 |
-| police | 日本の警察署 | assets/illustrations/police.webp | 未生成 |
-| museum | 博物館の建物 | assets/illustrations/museum.webp | 未生成 |
-| eldercare | 老人ホームの建物と杖 | assets/illustrations/eldercare.webp | 未生成 |
-| powerplant | 発電所と送電設備 | assets/illustrations/powerplant.webp | 未生成 |
-| port | 港湾と大型船のいかり | assets/illustrations/port.webp | 未生成 |
-| hotspring | 温泉の湯と湯けむり | assets/illustrations/hotspring.webp | 未生成 |
-| orchard | リンゴと梨の果樹園 | assets/illustrations/orchard.webp | 未生成 |
+| school | 日本の小学校、校舎と校庭 | assets/illustrations/school.webp | 個別原画完成・未登録 |
+| hospital | 日本の救急病院の建物と救急車 | assets/illustrations/hospital.webp | 個別原画完成・未登録 |
+| post | 日本の郵便局と郵便ポスト | assets/illustrations/post.webp | 個別原画完成・未登録 |
+| shrine | 神社の鳥居と参道 | assets/illustrations/shrine.webp | 個別原画完成・未登録 |
+| temple | 日本の寺院の本堂 | assets/illustrations/temple.webp | 個別原画完成・未登録 |
+| rice | 水田と稲の切り株 | assets/illustrations/rice.webp | 個別原画完成・未登録 |
+| field | 畑と二葉の苗 | assets/illustrations/field.webp | 個別原画完成・未登録 |
+| factory | 工場の機械と歯車 | assets/illustrations/factory.webp | 横長暫定素材・未登録 |
+| fire | 消防署と消防車、昔のさすまた | assets/illustrations/fire.webp | 個別原画完成・未登録 |
+| koban | 町の交番 | assets/illustrations/koban.webp | 個別原画完成・未登録 |
+| library | 図書館と開いた本 | assets/illustrations/library.webp | 横長暫定素材・未登録 |
+| cityhall | 日本の市役所 | assets/illustrations/cityhall.webp | 横長暫定素材・未登録 |
+| townhall | 小さな町の役場 | assets/illustrations/townhall.webp | 横長暫定素材・未登録 |
+| police | 日本の警察署 | assets/illustrations/police.webp | 横長暫定素材・未登録 |
+| museum | 博物館の建物 | assets/illustrations/museum.webp | 横長暫定素材・未登録 |
+| eldercare | 老人ホームの建物と杖 | assets/illustrations/eldercare.webp | 横長暫定素材・未登録 |
+| powerplant | 発電所と送電設備 | assets/illustrations/powerplant.webp | 横長暫定素材・未登録 |
+| port | 港湾と大型船のいかり | assets/illustrations/port.webp | 横長暫定素材・未登録 |
+| hotspring | 温泉の湯と湯けむり | assets/illustrations/hotspring.webp | 横長暫定素材・未登録 |
+| orchard | リンゴと梨の果樹園 | assets/illustrations/orchard.webp | 個別原画完成・未登録 |
 | tea | 茶畑とお茶の実 | assets/illustrations/tea.webp | 未生成 |
 | broadleaf | 広葉樹とその影 | assets/illustrations/broadleaf.webp | 未生成 |
 | conifer | 針葉樹とその影 | assets/illustrations/conifer.webp | 未生成 |
@@ -53,3 +53,9 @@
 表紙および図鑑10点をGPT Imagesで生成済み。図鑑の内訳: school, koban, orchard, field, rice, fire, shrine, temple, post, hospital。警察署 police は交番 koban と別題材のため未生成。素材はWebP変換・寸法・復号・SHA-256重複検査済み、外部素材パックとして準備。リポジトリへのバイナリ転送は未実施のため、artReady/COVER_READYはこのコミットでは変更しない。
 
 インポート: `python tools/import_art.py /path/to/extracted-pack`。同じID・ファイル名の対応を検証し、実ファイルが存在し復号できる場合だけフラグを更新する。素材の原寸WebPを保持する。生成済み原画の再生成は不要。
+
+## Phase 4（途中）
+- 既存10点と表紙を保持し、施設10点をGPT Imagesの一覧から個別の横長素材に切り出してWebP化。元の縦横比を維持し、画像を引き伸ばさない。図鑑で全体を表示し、登録時に実寸を保存する。
+- 生成物を外部素材パックで管理。残り9点は tea, broadleaf, conifer, triangulation, benchmark, lighthouse, windmill, monument, castle。生成結果がUI紹介ポスターだったため採用しない。ポスター内の完了・公開表示は実際のリポジトリ状態ではない。
+- 横長素材は暫定扱い。将来は同じIDを横4:3の個別原画へ交換する。画像ファイル未登録のため公開・採用フラグは変更しない。
+- 機械検証と題材の目視検品を分ける。施設の外観・規模は一例である。

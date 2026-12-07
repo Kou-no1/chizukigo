@@ -1,0 +1,40 @@
+{
+  "phase": 4,
+  "cover": "generated_not_in_repository",
+  "individual": [
+    "school",
+    "koban",
+    "orchard",
+    "field",
+    "rice",
+    "fire",
+    "shrine",
+    "temple",
+    "post",
+    "hospital"
+  ],
+  "panoramaPreview": [
+    "factory",
+    "library",
+    "cityhall",
+    "townhall",
+    "police",
+    "museum",
+    "eldercare",
+    "powerplant",
+    "port",
+    "hotspring"
+  ],
+  "pending": [
+    "tea",
+    "broadleaf",
+    "conifer",
+    "triangulation",
+    "benchmark",
+    "lighthouse",
+    "windmill",
+    "monument",
+    "castle"
+  ],
+  "notes": "All generated art is in an external asset pack, not yet in the repository. artReady remains tied to decoded local WebP files. Panorama images are provisional crops, not final 4:3 assets."
+}

@@ -60,9 +60,15 @@ for id, dest in paths.items():
             raise ValueError(f"Duplicate image content: {id}")
         seen.add(item["sha256"])
         manifest.append(item)
-ready = {m["id"] for m in manifest}
+ready = {m["id"]: m for m in manifest}
 for s in data:
     s["artReady"] = s["id"] in ready
+    if s["artReady"]:
+        s["artWidth"] = ready[s["id"]]["width"]
+        s["artHeight"] = ready[s["id"]]["height"]
+    else:
+        s.pop("artWidth", None)
+        s.pop("artHeight", None)
 (root / "assets").mkdir(exist_ok=True)
 (root / "assets" / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 file.write_text("/* GSI-based enlarged learning diagrams */\nconst SYMBOLS = "+json.dumps(data,ensure_ascii=False,indent=2)+";\nconst COVER_READY = "+str("cover" in ready).lower()+";\n",encoding="utf-8")
