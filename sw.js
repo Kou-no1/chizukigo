@@ -1,6 +1,6 @@
 /* Offline app shell; version is bumped when the release or art pack changes. */
-const CACHE="chizukigo-v8-20261207-maprace1";
-const SHELL=["./","index.html","styles.css","symbols.js","town.js","classroom.js","map-race.js","app.js","pwa.js","manifest.webmanifest","assets/icon.svg","assets/icon-192.png","assets/icon-512.png","guide/","guide/index.html","guide/guide.css","guide/worksheet.html"];
+const CACHE="chizukigo-v9-20261207-map-scenes1";
+const SHELL=["./","index.html","styles.css","symbols.js","town.js","classroom.js","map-scenes.js","map-race.js","app.js","pwa.js","manifest.webmanifest","assets/icon.svg","assets/icon-192.png","assets/icon-512.png","guide/","guide/index.html","guide/guide.css","guide/worksheet.html"];
 const SCOPE=self.registration.scope;
 self.addEventListener("install",event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(p=>new Request(new URL(p,SCOPE),{cache:"reload"})));try{const resp=await fetch(new URL("assets/manifest.json",SCOPE),{cache:"no-store"});if(resp.ok){const items=await resp.json();for(const item of items){if(typeof item.path==="string"&&/^assets\/(?:cover\.webp|illustrations\/[a-z]+\.webp)$/.test(item.path)){try{await c.add(new Request(new URL(item.path,SCOPE),{cache:"reload"}));}catch{}}}}}catch{}})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("chizukigo-v")&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));

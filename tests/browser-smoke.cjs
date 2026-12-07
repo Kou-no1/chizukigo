@@ -18,17 +18,20 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://l
   await click("detail","school");if(hasArt)await page.locator(".detail-art").evaluate(im=>im.decode());await check();await click("home");
   await click("setup");await click("count","5");await click("start");for(let i=0;i<5;i++){await click("answer");await page.locator(".feedback").waitFor();await click("next");}await page.locator(".result").waitFor();await check();await click("home");
   // Preserve practice and verify all 28 timed targets, a wrong answer, saved best and reload.
-  await click("map");await page.locator('[data-action="map-practice"]').waitFor();await click("map-practice");await page.locator(".practice-map").waitFor();await click("map-answer");await page.locator(".feedback").waitFor();await click("map-next");await check();await click("map");await click("race-ready");await click("race-start");
-  const seen=new Set();
+  await click("map");await page.locator('[data-action="map-practice"]').waitFor();await click("map-practice");await page.locator(".practice-map").waitFor();const firstScene=await page.locator(".practice-map").getAttribute("data-scene");await click("map-answer");await page.locator(".feedback").waitFor();await click("map-next");assert.notEqual(await page.locator(".practice-map").getAttribute("data-scene"),firstScene);await check();await click("map");await click("race-ready");await click("race-start");
+  const seen=new Set(),scenes=new Map();
   for(let i=0;i<28;i++){
     const target=await page.locator(".race-question ruby").evaluate(el=>el.firstChild.textContent);
     const id=data.find(s=>s.name===target).id;assert.ok(!seen.has(id));seen.add(id);
-    assert.equal(await page.locator(".race-marker").count(),5);
+    assert.equal(await page.locator(".race-marker").count(),5);const scene=await page.locator(".race-map").getAttribute("data-scene");scenes.set(scene,(scenes.get(scene)||0)+1);
     if(i===0){const wrong=await page.locator(".race-marker").evaluateAll((els,answer)=>els.find(el=>!el.dataset.value.endsWith(":"+answer)).dataset.value,id);await click("race-pick",wrong);assert.equal(await page.locator(".race-marker.wrong").count(),1);assert.match(await page.locator(".race-misses").innerText(),/1回/);assert.match(await page.locator(".race-count").innerText(),/0 \/ 28/);await check();}
     await click("race-pick",i+":"+id);
   }
-  assert.equal(seen.size,28);await page.locator("#race-finish-time").waitFor();const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("chizukigo.map-race.v1")));assert.equal(saved.best.total,28);assert.equal(saved.best.misses,1);assert.equal(saved.history.length,1);assert.ok(saved.best.cs>=0);await check();
-  const bestText=await page.locator(".race-ready-best b").innerText();await page.reload();await click("map");assert.equal(await page.locator(".best-time").innerText(),bestText);await click("race-ready");await click("race-start");await click("map");assert.equal(await page.locator(".race-history-row").count(),1);await click("home");
+  assert.equal(seen.size,28);assert.equal(scenes.size,4);assert.ok([...scenes.values()].every(n=>n===7));await page.locator("#race-finish-time").waitFor();const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("chizukigo.map-race.v1")));assert.equal(saved.best.total,28);assert.equal(saved.best.misses,1);assert.equal(saved.history.length,1);assert.ok(saved.best.cs>=0);await check();
+  const bestText=await page.locator(".race-ready-best b").innerText();await page.reload();await click("map");assert.equal(await page.locator(".best-time").innerText(),bestText);await click("race-ready");await click("race-start");await click("map");assert.equal(await page.locator(".race-history-row").count(),1);
+  // Load a second historical time, equivalent to an existing user's older record.
+  await page.evaluate(()=>{const k="chizukigo.map-race.v1",s=JSON.parse(localStorage.getItem(k));s.history.push({...s.best,cs:s.best.cs+500,date:s.best.date-86400000});localStorage.setItem(k,JSON.stringify(s));});
+  await page.reload();await click("map");await page.locator(".race-trend-chart").waitFor();assert.equal(await page.locator(".race-trend-chart circle").count(),2);assert.equal(await page.locator(".best-time").innerText(),bestText);await check();await click("home");
   await click("town");await click("town-cell","0");assert.equal(await page.locator(".town-cell.occupied").count(),1);await click("town-undo");assert.equal(await page.locator(".town-cell.occupied").count(),0);await check();await click("home");
   await click("classroom");await click("class-open","exam-setup");await click("class-kind","test");await click("class-count","5");await click("class-start");for(let i=0;i<5;i++){await click("class-pick");assert.equal(await page.locator(".feedback,.correct,.wrong").count(),0);await click("class-next");}await page.locator(".exam-result").waitFor();await check();await click("class-menu");
   await click("class-open","compare");await click("class-pair","4");assert.ok((await page.locator(".compare-grid").innerText()).includes("針葉樹林"));await check();await click("class-menu");
@@ -36,7 +39,7 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://l
   if(width===1366){const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});assert.ok(pdf.subarray(0,5).toString()==="%PDF-");}
   await click("home");
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
-  await context.setOffline(true);await page.reload({waitUntil:"load"});await page.locator("h1").waitFor();await click("book");if(hasArt){await page.locator(".book-thumb").first().evaluate(im=>im.decode());}await check();await click("home");await click("map");assert.ok((await page.locator(".best-time").innerText())!=="--:--.--");await click("race-ready");await click("race-start");await page.locator(".race-marker").first().waitFor();await check();await context.close();
+  await context.setOffline(true);await page.reload({waitUntil:"load"});await page.locator("h1").waitFor();await click("book");if(hasArt){await page.locator(".book-thumb").first().evaluate(im=>im.decode());}await check();await click("home");await click("map");assert.ok((await page.locator(".best-time").innerText())!=="--:--.--");await click("race-ready");await click("race-start");await page.locator(".race-marker").first().waitFor();assert.equal(await page.locator(".map-scene-art").count(),1);await check();await context.close();
   console.log("Passed Chromium viewport",width,height,"offline navigation");
  }
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
