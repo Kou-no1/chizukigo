@@ -2,7 +2,7 @@ name: Final UI review and latest introduction
 on:
   push:
     branches: ["release/v16-ui-media"]
-    paths: ["tools/build_intro_v16.cjs", "tests/ui-audit.cjs", ".github/workflows/final-review.yml"]
+    paths: ["tools/build_intro_v16.cjs", "tests/ui-audit.cjs", ".github/workflows/final-review.yml", "styles.css", "app.js", "town.js", "index.html", "sw.js"]
   workflow_dispatch:
 permissions:
   contents: write

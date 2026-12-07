@@ -120,3 +120,7 @@ body.mono{filter:grayscale(1)}body.mono .correct{border-style:double!important}b
 @media(max-height:430px) and (orientation:landscape){.race-active #app{padding-block:8px}.race-target{min-height:0;margin:3px 0}.race-question{font-size:20px;line-height:1.45}.race-map,.large-race-map{height:260px}.race-head .back{min-height:44px}.home-hero .cover-art{max-height:150px}}
 @media(prefers-reduced-motion:reduce){.home-menu-card:active{transform:none}}
 @media print{.town-palette-jump,.town-jump-top{display:none!important}}
+
+/* Narrow-screen board: an explicit inline size prevents aspect-ratio + min-height from widening the grid. */
+@media(max-width:700px){.town-layout>section{min-width:0;max-width:100%}.town-board .town-grid{width:100%;max-width:100%;min-width:0;aspect-ratio:auto;height:clamp(246px,75vw,430px);min-height:0;grid-template-rows:repeat(5,minmax(44px,1fr))}.town-board .town-cell{width:100%;min-width:0;min-height:44px}}
+@media(max-width:360px){.town-board .town-grid{height:246px;gap:2px;padding:3px}.town-board{padding:7px}.town-board .town-cell{min-height:44px}}
